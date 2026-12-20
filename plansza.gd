@@ -41,6 +41,8 @@ var overlay := Control.new()
 var fields: Array
 var game: Game
 var selected := 0
+var album_owner := -1
+var album_index := 0
 var count := 1
 var fitted_size: Vector2
 var zoom := 1.0
@@ -49,6 +51,8 @@ var press := Vector2.ZERO
 var tapping := false
 
 func _ready() -> void:
+	# Zarezerwowane miejsce zapobiega zmianom szerokości kadru podczas przewijania.
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE
 	fields = JSON.parse_string(FileAccess.get_file_as_string("res://pola.json"))
 	frame.add_child(overlay)
 	overlay.mouse_filter = MOUSE_FILTER_IGNORE
@@ -244,6 +248,9 @@ func _button(parent: Control, title: String, action: Callable, bg := SOFT, icon_
 	b.add_theme_font_size_override("font_size", 18 if bg == ACCENT else 16)
 	if ICONS.has(icon_key):
 		b.icon = ICONS[icon_key]
+		if icon_key in ["start", "wybor"]:
+			for state in ["normal", "hover", "pressed"]:
+				b.add_theme_color_override("icon_" + state + "_color", INK)
 		b.expand_icon = true
 		b.add_theme_constant_override("icon_max_width", 32)
 		b.add_theme_constant_override("h_separation", 8)
@@ -260,6 +267,7 @@ func _button(parent: Control, title: String, action: Callable, bg := SOFT, icon_
 	return b
 
 func _select(id: int, center := false) -> void:
+	album_owner = -1
 	selected = id
 	if center:
 		move_map(_point(id), frame.size / 2)
@@ -271,29 +279,116 @@ func _effect_key(effect: Dictionary) -> String:
 			return key
 	return ""
 
+func _artwork(field: Dictionary) -> AtlasTexture:
+	var crop: Array = field.get("kadr", [])
+	if crop.size() != 5:
+		return null
+	var file := "res://karty/%02d.webp" % int(crop[0])
+	if not ResourceLoader.exists(file):
+		return null
+	var sheet := load(file) as Texture2D
+	if not sheet:
+		return null
+	var region := Rect2(crop[1], crop[2], crop[3], crop[4])
+	if not region.has_area() or not Rect2(Vector2.ZERO, sheet.get_size()).encloses(region):
+		return null
+	var art := AtlasTexture.new()
+	art.atlas = sheet
+	art.region = region
+	art.filter_clip = true
+	return art
+
+func _illustration(parent: Control, field: Dictionary) -> void:
+	var art := _artwork(field)
+	if not art:
+		_icon(_card(parent, LIGHT), field.ikona, 72)
+		return
+	var picture := TextureRect.new()
+	picture.name = "Ilustracja"
+	picture.texture = art
+	picture.expand_mode = TextureRect.EXPAND_FIT_HEIGHT_PROPORTIONAL
+	# Ostatnie ilustracje są kwadratowe. W trakcie ruchu nie zasłaniaj nimi nagrody.
+	if game and album_owner < 0 and art.get_width() < 1.4 * art.get_height():
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.custom_minimum_size.y = 210
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(picture)
+
+# Karta w podglądzie pokazuje zasadę, a w albumie zapis konkretnego zdarzenia.
+func _postcard(field: Dictionary, result := "", owner := -1, roll := 0) -> void:
+	var key: String = field.ikona
+	var border := _stack(_card(info, INK, 4), 0)
+	var body := _stack(_card(border, PASTELS.get(key, SOFT), 10), 6)
+	var header := _row(body)
+	_icon(header, key, 29)
+	_text(header, "%03d   /   %s" % [field.nr, field.typ.to_upper()], 14, INK)
+	var tag := "PODGLĄD" if owner < 0 else "GRACZ %d" % (owner + 1)
+	if roll:
+		tag += "  ·  RZUT %d" % roll
+	var chip := _text(_card(header, LIGHT, 4), tag, 12, TEAL, true)
+	chip.autowrap_mode = TextServer.AUTOWRAP_OFF
+	chip.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_END
+	_illustration(body, field)
+	_text(body, field.nazwa, 21)
+	if not field.get("historia", "").is_empty():
+		_text(body, field.historia, 15)
+	var reward := _stack(_card(body, LIGHT), 2)
+	if owner < 0:
+		_text(reward, TRIGGERS[field.tryb], 13, TEAL)
+		_text(reward, field.opis, 15)
+	else:
+		_text(reward, result if not result.is_empty() else field.opis, 16, TEAL)
+
 func _field_info() -> void:
 	var node: Dictionary = fields[selected]
-	var key: String = node.ikona
-	var card := _stack(_card(info, PASTELS.get(key, SOFT), 12), 4)
-	_text(card, "POLE %03d   /   %s" % [node.nr, node.etap.to_upper()], 13, TEAL)
-	var heading := _row(card, 8)
-	if key != "":
-		_icon(heading, key, 34)
-	_text(heading, node.nazwa, 20)
-	_text(card, "%s  ·  %s" % [node.typ, TRIGGERS[node.tryb]], 14, MUTED)
+	_postcard(node)
 	if node.tryb == "stop":
 		for i in node.dalej.size():
 			var next := int(node.dalej[i].pole)
 			var option: Dictionary = node.opcje[i]
 			var icon := _effect_key(option.efekt)
 			_button(info, "%s   →   %03d\n%s" % [option.etykieta, fields[next].nr, option.opis], _select.bind(next, true), PASTELS.get(icon, SOFT), icon)
+	elif not node.dalej.is_empty():
+		var next := int(node.dalej[0].pole)
+		_button(info, "Dalej   →   pole %03d" % fields[next].nr, _select.bind(next, true))
 	else:
-		_text(card, node.opis)
-		if not node.dalej.is_empty():
-			var next := int(node.dalej[0].pole)
-			_button(info, "Dalej   →   pole %03d" % fields[next].nr, _select.bind(next, true))
-		else:
-			_button(info, "Wróć na start", _select.bind(0, true))
+		_button(info, "Wróć na start", _select.bind(0, true))
+
+func _open_album(owner: int, index := -1) -> void:
+	album_owner = owner
+	var cards: Array = game.players[owner].cards
+	album_index = cards.size() - 1 if index < 0 else clampi(index, 0, cards.size() - 1)
+	selected = cards[album_index].id
+	move_map(_point(selected), frame.size / 2)
+	_refresh()
+
+func _gallery() -> void:
+	var player := game.players[album_owner]
+	var cards: Array = player.cards
+	var record: Dictionary = cards[album_index]
+	var row := _row(info)
+	_button(row, "← Wyniki" if game.finished else "← Gra", _select.bind(game.last_field, true), ACCENT)
+	_text(row, "Gracz %d   ·   %d/%d" % [album_owner + 1, album_index + 1, cards.size()], 15, TEAL, true)
+	var nav := _row(info)
+	_button(nav, "‹ Wstecz", _open_album.bind(album_owner, album_index - 1)).disabled = album_index == 0
+	_button(nav, "Dalej ›", _open_album.bind(album_owner, album_index + 1)).disabled = album_index == cards.size() - 1
+	_postcard(fields[record.id], record.result, album_owner)
+	_text(info, "Wszystkie zebrane karty", 15, TEAL)
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 4)
+	info.add_child(grid)
+	for i in cards.size():
+		var node: Dictionary = fields[cards[i].id]
+		var key: String = node.ikona
+		var bg: Color = ACCENT if i == album_index else PASTELS.get(key, SOFT)
+		var btn := _button(grid, "%03d" % node.nr, _open_album.bind(album_owner, i), bg, key)
+		btn.add_theme_constant_override("icon_max_width", 18)
+		btn.add_theme_constant_override("h_separation", 3)
+		btn.add_theme_font_size_override("font_size", 13)
+		btn.tooltip_text = node.nazwa
 
 func _refresh() -> void:
 	for child in info.get_children():
@@ -301,7 +396,9 @@ func _refresh() -> void:
 		child.queue_free()
 	scroll.scroll_vertical = 0
 	overlay.queue_redraw()
-	if game:
+	if game and album_owner >= 0:
+		_gallery()
+	elif game:
 		_game_ui()
 	else:
 		_text(info, "Album życia", 28)
@@ -309,12 +406,12 @@ func _refresh() -> void:
 		var row := _row(info)
 		for i in range(1, 5):
 			_button(row, str(i), _start.bind(i), ACCENT)
+		_field_info()
 		_collection({})
 		_text(info, "Każda naklejka daje 1 pkt. Za komplet trzech różnych dostajesz jeszcze 2 pkt.", 15)
 		var coins := _row(_card(info, SOFT))
 		_icon(coins, "moneta", 24)
 		_text(coins, "Za 3 monety wybierasz naklejkę.", 15)
-		_field_info()
 		_text(info, "Stuknij w pole. Przybliż kółkiem lub dwoma palcami. Stuknij dwa razy, aby oddalić.", 14, MUTED)
 	_button(info, "Pokaż całą planszę", fit_map)
 
@@ -411,38 +508,52 @@ func _summary() -> void:
 		_text(row, game.souvenir(p), 18, INK)
 		_text(row, "Komplety %d    ·    Monety %d" % [game.sets(p), p.moneta], 15)
 		_text(row, " › ".join(p.journey), 14, INK)
+		_button(row, "Zobacz karty gracza %d   ·   %d" % [i + 1, p.cards.size()], _open_album.bind(i), LIGHT)
 		if i in best:
 			_collection(p)
 	if count > 1:
 		_text(info, "Przy remisie punktowym decydują monety. Jeśli też jest ich tyle samo, wygrywacie razem.", 14, MUTED)
 	_button(info, "Zagraj ponownie", _start.bind(count), ACCENT)
 
+func _last_card() -> void:
+	var owner: int = game.last_player
+	var cards: Array = game.players[owner].cards
+	var record: Dictionary = cards.back()
+	if game.completed_set:
+		_text(_card(info, ACCENT, 4), "Nowy komplet dla gracza %d!" % (owner + 1), 15, INK, true)
+	_postcard(fields[record.id], record.result, owner, game.last_roll)
+	if game.turn_cards > 1:
+		_text(info, "Wcześniej w tym ruchu", 14, TEAL)
+		for i in range(cards.size() - game.turn_cards, cards.size() - 1):
+			var previous: Dictionary = fields[cards[i].id]
+			_button(info, "%s   ›   %s" % [previous.nazwa, cards[i].result], _open_album.bind(owner, i), SOFT, previous.ikona)
+
 func _game_ui() -> void:
-	if game.finished:
+	if game.finished and selected == game.last_field:
 		_summary()
-	else:
+	elif not game.finished:
 		var player := game.players[game.active]
 		_score_card(player)
 		if game.pending:
 			_decide(player)
 		else:
-			_button(info, "Rzuć kostką", _roll, ACCENT)
-	if not game.log_entries.is_empty():
-		var log_box := _stack(_card(info, PASTELS.puchar if game.completed_set else SOFT))
-		var headline := "Gracz %d   ·   Rzut %d" % [game.last_player + 1, game.last_roll]
-		if game.completed_set:
-			headline += "   ·   Nowy komplet!"
-		_text(log_box, headline, 16, TEAL)
-		_text(log_box, "  ".join(game.log_entries), 15)
-	if not game.finished and count > 1:
+			var controls := _row(info)
+			_button(controls, "Rzuć kostką", _roll, ACCENT)
+			_button(controls, "Karty   %d" % player.cards.size(), _open_album.bind(game.active))
+	if selected == game.last_field:
+		_last_card()
+	else:
+		_button(info, "Wróć do wyników" if game.finished else "Wróć do ostatniej karty", _select.bind(game.last_field, true))
+		_field_info()
+	if not game.finished:
+		if game.pending:
+			_button(info, "Moje karty   %d" % game.players[game.active].cards.size(), _open_album.bind(game.active))
 		for i in count:
 			if i != game.active:
 				var p := game.players[i]
-				var pos := "Meta" if p.done else "Pole %03d" % fields[p.at].nr
-				_text(info, "Gracz %d   ·   %s   ·   %d pkt   ·   %d mon." % [i + 1, pos, game.score(p), p.moneta], 14, MUTED)
+				var pos := "Meta" if p.done else "%03d" % fields[p.at].nr
+				_button(info, "Gracz %d   ·   %s   ·   %d pkt   ·   Karty %d" % [i + 1, pos, game.score(p), p.cards.size()], _open_album.bind(i))
 	var row := _row(info)
 	if not game.finished:
 		_button(row, "Mój pionek", _select.bind(game.players[game.active].at, true))
 	_button(row, "Zakończ", _exit_game)
-	if not game.pending or selected != game.last_field:
-		_field_info()

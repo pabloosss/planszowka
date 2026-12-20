@@ -6,9 +6,25 @@ Zbierz w albumie **serce, puchar i góry**. Każda naklejka jest warta **1 punkt
 
 **Za 3 monety wybierasz naklejkę.** Masz już serce i puchar? Wybierz góry, a Twój wynik wzrośnie z 2 do 5 punktów.
 
-**[Pobierz grę offline](https://github.com/pabloosss/planszowka/raw/refs/heads/main/Album_zycia.html)** · [Mapa](Trasa.svg) · [Opisy wszystkich 228 pól](POLA.md)
+**[Pobierz grę offline](https://github.com/pabloosss/planszowka/raw/refs/heads/main/Album_zycia.html)** · [Mapa](Trasa.svg) · [Opisy wszystkich 228 kart](POLA.md)
 
 ![Od rodzinnego miasteczka przez góry i miasto aż do latarni](Trasa.svg)
+
+## Karty wydarzeń
+
+Na starcie każdy dostaje „Pierwszą stronę”. Gdy stajesz na polu, jego karta trafia do Twojego albumu. Każda zawiera osobną ilustrację i historię. Na przykład na polu **59** zdobywasz kartę **Wyjazd w góry**, a wraz z nią naklejkę przygody. Kartę zdobywasz też przy mijaniu wypłaty, na rozdrożu i na mecie. Na zwykłym polu musisz skończyć ruch.
+
+Karty są pamiątkami. Tylko nagrody wskazane na kartach zmieniają wynik. Gdy losujesz naklejkę albo wybierasz drogę, Twój album zapamiętuje rezultat. Oglądanie kart nie zmienia stanu gry.
+
+W pliku HTML otwórz **Karty**. Zakładka **Wszystkie** pokazuje 228 wydarzeń, a obok są kolekcje poszczególnych graczy. Wpisz tytuł lub numer, wybierz kategorię albo przeglądaj karty strzałkami. Gdy w jednym rzucie zdobędziesz kilka kart, dotknij numerów nad ilustracją. Kolekcje są dostępne do zamknięcia lub zresetowania partii.
+
+## Karty wydarzeń
+
+Na starcie każdy dostaje „Pierwszą stronę”. Gdy stajesz na polu, jego karta trafia do Twojego albumu. Każda zawiera osobną ilustrację i historię. Na przykład na polu **59** zdobywasz kartę **Wyjazd w góry**, a wraz z nią naklejkę przygody. Kartę zdobywasz też przy mijaniu wypłaty, na rozdrożu i na mecie. Na zwykłym polu musisz skończyć ruch.
+
+Karty są pamiątkami. Tylko nagrody wskazane na kartach zmieniają wynik. Gdy losujesz naklejkę albo wybierasz drogę, Twój album zapamiętuje rezultat. Oglądanie kart nie zmienia stanu gry.
+
+W pliku HTML otwórz **Karty**. Zakładka **Wszystkie** pokazuje 228 wydarzeń, a obok są kolekcje poszczególnych graczy. Wpisz tytuł lub numer, wybierz kategorię albo przeglądaj karty strzałkami. Gdy w jednym rzucie zdobędziesz kilka kart, dotknij numerów nad ilustracją. Kolekcje są dostępne do zamknięcia lub zresetowania partii.
 
 ## Jedna tura
 
@@ -41,7 +57,7 @@ Aby zagrać bez instalacji, pobierz `Album_zycia.html` i otwórz plik w przeglą
 
 Aby uruchomić projekt, otwórz `project.godot` w Godot 4.8 i naciśnij **F5**. W podglądzie kliknij pole, żeby zobaczyć jego numer i działanie. Wybierz liczbę graczy i rozpocznij partię. Przeciągaj mapę i powiększaj ją dwoma palcami lub kółkiem myszy. Dwuklik, podwójne stuknięcie lub **R** przywraca pełny widok.
 
-Prototyp pionków 3D jest w osobnej scenie `Pionki.tscn`. Plik `pola.json` zawiera opisy, efekty i połączenia. Numer pola `nr` liczy się od 1, a indeks `dalej[].pole` od 0. Przy eksporcie projektu uwzględnij `*.json` w filtrze eksportowanych plików.
+Prototyp pionków 3D jest w osobnej scenie `Pionki.tscn`. Plik `pola.json` zawiera opisy, efekty i połączenia. Numer pola `nr` liczy się od 1, a indeks `dalej[].pole` od 0. Każda karta ma tekst w polu `historia` oraz `kadr` w formacie `[numer arkusza, x, y, szerokość, wysokość]`. Współrzędne w pikselach liczymy od lewego górnego rogu arkusza `karty/NN.webp`. Przy eksporcie projektu dołącz wszystkie zasoby z folderu `karty` i uwzględnij `*.json` w filtrze eksportowanych plików.
 
 ## Testy
 

@@ -3,6 +3,15 @@ const html=fs.readFileSync(process.argv[2]||__dirname+'/../Album_zycia.html','ut
 const base=__dirname+'/../';
 const db=JSON.stringify(JSON.parse(fs.readFileSync(base+'pola.json','utf-8')));
 assert(html.includes(fs.readFileSync(base+'Trasa.svg').toString('base64')));
+const deck=JSON.parse(db);
+assert.equal(deck.length,228);
+assert.equal(new Set(deck.map(f=>f.historia)).size,228);
+assert.equal(new Set(deck.map(f=>JSON.stringify(f.kadr))).size,228);
+assert.equal(deck[58].nazwa,'Wyjazd w góry');
+for(const sheet of fs.readdirSync(base+'karty').filter(n=>n.endsWith('.webp'))){
+ const b64=fs.readFileSync(base+'karty/'+sheet).toString('base64');
+ assert(html.includes('data:image/webp;base64,'+b64));
+}
 const logic=code.slice(code.indexOf('const TYPES='),code.indexOf('const $='));
 const simulate=`
 assert.equal(sets({serce:1,puchar:2,gory:4}),1)
@@ -22,6 +31,25 @@ for(let mask=0;mask<192;mask++)for(const hop of [1,3,6]){
   default:throw Error(g.phase)
   }
  }
+ const cardNumbers=p.cards.map(c=>c.at);
+ assert.equal(cardNumbers[0],0);assert.equal(cardNumbers.at(-1),227);
+ assert.equal(cardNumbers.length,new Set(cardNumbers).size);
+ assert.equal(cardNumbers.filter(i=>fields[i].tryb==='mijanie').length,7);
+ assert.equal(p.cards.filter(c=>c.choice).length,7);
+ assert.equal(p.cards.at(-1).score,score(p));
+ assert.equal(p.cards.filter(c=>c.trade).length,p.cards.filter(c=>c.rewards.length===2).length);
+ let sum=0,coins=0;
+ for(const c of p.cards){
+  for(const e of c.rewards){
+   if(e.k==='moneta')coins+=e.n;
+   else sum+=e.n+e.bonus;
+  }
+  if(c.trade)coins-=3;
+  assert.equal(sum,c.score);assert(coins>=0&&coins<3);
+  assert(c.rewards.length||c.at===227);
+ }
+ assert.equal(coins,p.moneta);
+ if(hop===1)assert.equal(p.cards.length,p.rolls+1);
  cover.add(p.at);assert.equal(p.at,fields.length-1);assert.equal(stage,7);assert.equal(left,0);paths++;
 }
 assert.equal(cover.size,fields.length);
@@ -59,6 +87,26 @@ const window={addEventListener(){},scrollTo(){}};
 const check=`
 (async()=>{
 assert.equal(db,JSON.stringify(fields));
+const snapshot=JSON.stringify(game);
+openShelf();
+assert.equal(gallery.length,228);
+for(const f of fields){
+ const [k,x,y,cw,ch]=f.kadr;
+ const [sw,sh]=sheets[k];
+ assert(x>=0&&y>=0&&cw>140&&ch>85&&x+cw<=sw&&y+ch<=sh);
+ browse(f.nr-1);
+ assert($('body').innerHTML.includes(esc(f.historia)));
+ assert($('body').innerHTML.includes(esc(f.opis)));
+ assert($('body').innerHTML.includes('scene s'+k+'"'));
+}
+openShelf();
+$('find').oninput({target:{value:'wyjazd w gory'}});assert.equal(gallery[0].at,58);
+$('find').oninput({target:{value:'059'}});assert.equal(gallery[0].at,58);
+$('find').oninput({target:{value:''}});$('type').onchange({target:{value:'Przygoda'}});
+assert.equal(gallery.length,43);
+openShelf(0);assert.equal(gallery.length,1);assert.equal(JSON.stringify(game),snapshot);
+modal.close();
+
 for(const [width,height] of [[320,244],[372,341],[724,400],[1120,810]]){
  viewport.clientWidth=width;viewport.clientHeight=height;resize();
  $('full').onclick();
@@ -78,10 +126,19 @@ for(let n=1;n<5;n++){
   if(game.phase==='ready')await run();
   else if(game.phase==='fork'||game.phase==='trade')await run(0);
   else throw Error('Not ready or waiting for player');
+  assert(modal.open);
+  assert($('body').innerHTML.includes(esc(fields[game.events.at(-1).at].historia)));
+  for(let j=0;j<game.events.length;j++){
+    reveal(j);assert($('body').innerHTML.includes(esc(fields[game.events[j].at].nazwa)));
+  }
+  modal.close();
   assert(!busy);assert(!$('score').innerHTML.includes('undefined'));
  }
  assert($('action').innerHTML.includes('Zagraj ponownie'));
  for(const player of game.players){
+  openShelf(player.id);
+  assert.equal(gallery.length,player.cards.length);assert.equal(gallery[0].at,227);
+  assert.equal(gallery.at(-1).at,0);modal.close();
   assert.equal(journey(player).length,7);
   assert($('action').innerHTML.includes(journey(player).join(' › ')));
   assert($('action').innerHTML.includes(souvenir(player)));
@@ -91,6 +148,6 @@ for(let n=1;n<5;n++){
  assert.equal(souvenir({serce:1,puchar:3,gory:2}),'Mistrz wyzwań');
  assert.equal(souvenir({serce:5,puchar:3,gory:2}),'Dusza towarzystwa');
 }
-console.log('PASS all field taps across 4 sizes, animation controller for 1,2,3,4 players');
+console.log('PASS 228 illustrated cards, filters, score history, album, all field taps across 4 sizes, animation controller for 1,2,3,4 players');
 })()`;
 vm.runInNewContext(code+check,{console,document,window,db,assert,matchMedia(){return {matches:true}},setTimeout(fn){fn()}}).catch(e=>{console.error(e);process.exitCode=1});
