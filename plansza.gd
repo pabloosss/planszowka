@@ -3,10 +3,26 @@ extends ColorRect
 const Game = preload("res://partia.gd")
 const MAX_ZOOM := 6.0
 const STEP := 1.2
-const LIGHT := Color("fff7dc")
+const LIGHT := Color("fffdf5")
+const INK := Color("133747")
+const TEAL := Color("06695c")
+const SOFT := Color("e6eee6")
+const NAMES := Game.NAMES
+const PASTELS := {"serce": Color("ffd8de"), "puchar": Color("ffe9ab"), "gory": Color("d4ebff"), "moneta": Color("fbeac2")}
+const ICONS := {
+	"serce": preload("res://ikony/serce.svg"),
+	"puchar": preload("res://ikony/puchar.svg"),
+	"gory": preload("res://ikony/gory.svg"),
+	"moneta": preload("res://ikony/moneta.svg"),
+	"los": preload("res://ikony/los.svg"),
+	"pech": preload("res://ikony/pech.svg"),
+	"wyplata": preload("res://ikony/wyplata.svg"),
+	"meta": preload("res://ikony/meta.svg"),
+	"start": preload("res://ikony/start.svg"),
+	"wybor": preload("res://ikony/wybor.svg"),
+}
 const ACCENT := Color("ffcd60")
-const MUTED := Color("b5d4de")
-const MINT := Color("78e6bd")
+const MUTED := Color("496373")
 const COLORS := [Color("2477df"), Color("d63a31"), Color("008563"), Color("9946b8")]
 const TRIGGERS := {
 	"start": "Na początku gry",
@@ -45,11 +61,11 @@ func _ready() -> void:
 
 func _layout() -> void:
 	if size.x >= 760 and size.x >= size.y:
-		panel.size = Vector2(clampf(size.x * 0.30, 308, 446), size.y)
+		panel.size = Vector2(clampf(size.x * 0.32, 326, 446), size.y)
 		frame.size = Vector2(size.x - panel.size.x, size.y)
 		panel.position = Vector2(frame.size.x, 0)
 	else:
-		frame.size = Vector2(size.x, minf(size.y * 0.55, size.x * 0.76))
+		frame.size = Vector2(size.x, minf(size.y * 0.49, size.x * 0.76))
 		panel.position = Vector2(0, frame.size.y)
 		panel.size = Vector2(size.x, size.y - frame.size.y)
 	fit_map()
@@ -166,42 +182,82 @@ func _draw_markers() -> void:
 			overlay.draw_circle(p, 11, COLORS[i], true, -1, true)
 			overlay.draw_string(ThemeDB.fallback_font, p + Vector2(-10, 5), str(i+1), HORIZONTAL_ALIGNMENT_CENTER, 20, 15, Color.WHITE)
 
-func _text(value: String, pixels := 16, color := LIGHT) -> void:
+func _style(bg: Color, pad := 8, radius := 12) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.set_corner_radius_all(radius)
+	style.set_content_margin_all(pad)
+	return style
+
+func _card(parent: Control, bg: Color, pad := 9) -> PanelContainer:
+	var box := PanelContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_stylebox_override("panel", _style(bg, pad))
+	parent.add_child(box)
+	return box
+
+func _row(parent: Control, gap := 6) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", gap)
+	parent.add_child(row)
+	return row
+
+func _stack(parent: Control, gap := 3) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", gap)
+	parent.add_child(v)
+	return v
+
+func _text(parent: Control, value: String, pixels := 16, color := INK, center := false) -> Label:
 	var item := Label.new()
 	item.text = value
 	item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	item.add_theme_font_size_override("font_size", pixels)
 	item.add_theme_color_override("font_color", color)
-	info.add_child(item)
+	if center:
+		item.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if pixels >= 19:
+		item.add_theme_color_override("font_outline_color", color)
+		item.add_theme_constant_override("outline_size", 1)
+	parent.add_child(item)
+	return item
 
-func _row() -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	info.add_child(row)
-	return row
+func _icon(parent: Control, key: String, pixels := 30) -> void:
+	var icon := TextureRect.new()
+	icon.texture = ICONS[key]
+	if key in ["start", "wybor"]:
+		icon.self_modulate = INK
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(pixels, pixels)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	parent.add_child(icon)
 
-func _button(parent: Control, title: String, action: Callable, primary := false) -> void:
+func _button(parent: Control, title: String, action: Callable, bg := SOFT, icon_key := "") -> Button:
 	var b := Button.new()
 	b.text = title
 	b.custom_minimum_size = Vector2(0, 42)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.add_theme_font_size_override("font_size", 16)
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = ACCENT if primary else Color("285068")
-	bg.set_corner_radius_all(9)
-	bg.content_margin_left = 6
-	bg.content_margin_right = 6
-	bg.content_margin_top = 7
-	bg.content_margin_bottom = 7
+	b.add_theme_font_size_override("font_size", 18 if bg == ACCENT else 16)
+	if ICONS.has(icon_key):
+		b.icon = ICONS[icon_key]
+		b.expand_icon = true
+		b.add_theme_constant_override("icon_max_width", 32)
+		b.add_theme_constant_override("h_separation", 8)
 	for state in ["normal", "hover", "pressed"]:
-		var style := bg.duplicate() as StyleBoxFlat
-		if state != "normal":
-			style.bg_color = bg.bg_color.lightened(0.13)
-		b.add_theme_stylebox_override(state, style)
-		b.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Color("18354a") if primary else LIGHT)
+		var shade := bg
+		if state == "hover":
+			shade = bg.lightened(0.14)
+		elif state == "pressed":
+			shade = bg.darkened(0.1)
+		b.add_theme_stylebox_override(state, _style(shade))
+		b.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", INK)
 	b.pressed.connect(action)
 	parent.add_child(b)
+	return b
 
 func _select(id: int, center := false) -> void:
 	selected = id
@@ -209,24 +265,35 @@ func _select(id: int, center := false) -> void:
 		move_map(_point(id), frame.size / 2)
 	_refresh()
 
+func _effect_key(effect: Dictionary) -> String:
+	for key in ICONS:
+		if effect.has(key):
+			return key
+	return ""
+
 func _field_info() -> void:
 	var node: Dictionary = fields[selected]
-	var title := "PODGLĄD" if game else "POLE"
-	_text("%s %03d   /   %s" % [title, node.nr, node.etap.to_upper()], 14, ACCENT)
-	_text(node.nazwa, 25)
-	_text("%s   ·   %s" % [node.typ, TRIGGERS[node.tryb]], 15, MINT)
+	var key: String = node.ikona
+	var card := _stack(_card(info, PASTELS.get(key, SOFT), 12), 4)
+	_text(card, "POLE %03d   /   %s" % [node.nr, node.etap.to_upper()], 13, TEAL)
+	var heading := _row(card, 8)
+	if key != "":
+		_icon(heading, key, 34)
+	_text(heading, node.nazwa, 20)
+	_text(card, "%s  ·  %s" % [node.typ, TRIGGERS[node.tryb]], 14, MUTED)
 	if node.tryb == "stop":
 		for i in node.dalej.size():
 			var next := int(node.dalej[i].pole)
 			var option: Dictionary = node.opcje[i]
-			_button(info, "%s   →   %03d\n%s" % [option.etykieta, fields[next].nr, option.opis], _select.bind(next, true))
+			var icon := _effect_key(option.efekt)
+			_button(info, "%s   →   %03d\n%s" % [option.etykieta, fields[next].nr, option.opis], _select.bind(next, true), PASTELS.get(icon, SOFT), icon)
 	else:
-		_text(node.opis)
+		_text(card, node.opis)
 		if not node.dalej.is_empty():
 			var next := int(node.dalej[0].pole)
-			_button(info, "Następne pole   →   %03d" % fields[next].nr, _select.bind(next, true))
-	if node.dalej.is_empty():
-		_button(info, "Wróć na start", _select.bind(0, true))
+			_button(info, "Dalej   →   pole %03d" % fields[next].nr, _select.bind(next, true))
+		else:
+			_button(info, "Wróć na start", _select.bind(0, true))
 
 func _refresh() -> void:
 	for child in info.get_children():
@@ -237,15 +304,19 @@ func _refresh() -> void:
 	if game:
 		_game_ui()
 	else:
-		_field_info()
-		info.add_child(HSeparator.new())
-		_text("Wskaż pole na mapie. Przybliż kółkiem lub dwoma palcami. Stuknij dwa razy, aby oddalić.", 14, MUTED)
-		_text("ZAGRAJ   /   WYBIERZ LICZBĘ GRACZY", 14, MINT)
-		var row := _row()
+		_text(info, "Album życia", 28)
+		_text(info, "Wybierz liczbę graczy", 15, TEAL)
+		var row := _row(info)
 		for i in range(1, 5):
-			_button(row, str(i), _start.bind(i), i == 1)
+			_button(row, str(i), _start.bind(i), ACCENT)
+		_collection({})
+		_text(info, "Każda naklejka daje 1 pkt. Za komplet trzech różnych dostajesz jeszcze 2 pkt.", 15)
+		var coins := _row(_card(info, SOFT))
+		_icon(coins, "moneta", 24)
+		_text(coins, "Za 3 monety wybierasz naklejkę.", 15)
+		_field_info()
+		_text(info, "Stuknij w pole. Przybliż kółkiem lub dwoma palcami. Stuknij dwa razy, aby oddalić.", 14, MUTED)
 	_button(info, "Pokaż całą planszę", fit_map)
-	_text("Grajcie na zmianę. Każda gwiazdka daje 5 tys. zł na mecie. Dodatkowy rzut przy ryzyku nie rusza pionka. Osłona pokrywa najbliższą stratę z pola bez wyboru. Ujemne saldo nie przerywa gry.", 14, MUTED)
 
 func _start(n: int) -> void:
 	count = n
@@ -264,45 +335,114 @@ func _choose(i: int) -> void:
 	game.choose(i)
 	_select(game.last_field, true)
 
+func _collection(p: Dictionary) -> void:
+	var row := _row(info)
+	var sets := game.sets(p) if not p.is_empty() else 0
+	var missing := PackedStringArray()
+	for key in Game.STICKERS:
+		var col := _stack(_card(row, PASTELS[key], 5), 1)
+		var head := _row(col, 2)
+		head.alignment = BoxContainer.ALIGNMENT_CENTER
+		_icon(head, key, 31)
+		if not p.is_empty():
+			var n: int = p[key]
+			var total := _text(head, str(n), 21, INK)
+			total.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			total.autowrap_mode = TextServer.AUTOWRAP_OFF
+			if n == sets:
+				missing.append(NAMES[key])
+		_text(col, NAMES[key], 13, INK, true)
+	if not p.is_empty():
+		var label := "Do kompletu    " + " + ".join(missing) if missing.size() < 3 else "Nowy komplet"
+		_text(info, "Komplety  %d   ·   %s" % [sets, label], 14, TEAL)
+
+func _score_card(p: Dictionary) -> void:
+	var line := _row(_card(info, INK, 10))
+	var title := _stack(line)
+	var badge := _card(line, COLORS[game.active], 2)
+	badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	badge.custom_minimum_size = Vector2(6, 12)
+	line.move_child(badge, 0)
+	_text(title, "GRACZ %d   /   POLE %03d" % [game.active + 1, fields[p.at].nr], 13, LIGHT)
+	_text(title, "%d pkt" % game.score(p), 27, ACCENT)
+	var purse := _row(line, 4)
+	_icon(purse, "moneta", 26)
+	var coins := _text(purse, "%d/3" % p.moneta, 19, LIGHT)
+	coins.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_collection(p)
+
+func _offer(index: int, name: String, effect: Dictionary, p: Dictionary) -> void:
+	var key := _effect_key(effect)
+	var caption := name
+	if key == "moneta":
+		caption += "   ·   +%d %s" % [effect.moneta, "moneta" if effect.moneta == 1 else "monety"]
+		if p.moneta + effect.moneta >= Game.PRICE:
+			caption += " → wybór"
+	elif key in Game.STICKERS:
+		if not game.exchange:
+			caption += "   ·   %s ×%d" % [NAMES[key], effect[key]]
+		caption += "   +%d pkt" % game.gain(p, effect)
+	else:
+		caption += "   ·   Niespodzianka"
+	_button(info, caption, _choose.bind(index), PASTELS.get(key, SOFT), key)
+
+func _decide(p: Dictionary) -> void:
+	if game.exchange:
+		_text(info, "Za 3 monety wybierz naklejkę", 19)
+		for i in Game.STICKERS.size():
+			var key: String = Game.STICKERS[i]
+			_offer(i, NAMES[key], {key: 1}, p)
+	else:
+		var node: Dictionary = fields[game.last_field]
+		_text(info, node.nazwa, 19)
+		for i in node.opcje.size():
+			var option: Dictionary = node.opcje[i]
+			_offer(i, option.etykieta, option.efekt, p)
+	if game.remaining:
+		_text(info, "Po wyborze ruszasz dalej o %d %s." % [game.remaining, "pole" if game.remaining == 1 else "pola" if game.remaining <= 4 else "pól"], 14, MUTED)
+
+func _summary() -> void:
+	var best := game.winners()
+	_text(info, "Twój album" if count == 1 else "Wspólna wygrana" if best.size() > 1 else "Wygrywa gracz %d" % (best[0] + 1), 24)
+	for i in count:
+		var p := game.players[i]
+		var row := _stack(_card(info, ACCENT if i in best else SOFT))
+		_text(row, "Gracz %d   ·   %d pkt" % [i + 1, game.score(p)], 21)
+		_text(row, game.souvenir(p), 18, INK)
+		_text(row, "Komplety %d    ·    Monety %d" % [game.sets(p), p.moneta], 15)
+		_text(row, " › ".join(p.journey), 14, INK)
+		if i in best:
+			_collection(p)
+	if count > 1:
+		_text(info, "Przy remisie punktowym decydują monety. Jeśli też jest ich tyle samo, wygrywacie razem.", 14, MUTED)
+	_button(info, "Zagraj ponownie", _start.bind(count), ACCENT)
+
 func _game_ui() -> void:
 	if game.finished:
-		var best := game.score(game.players[0])
-		for p in game.players:
-			best = maxi(best, game.score(p))
-		_text("Wynik końcowy", 24, ACCENT)
-		for i in count:
-			var score := game.score(game.players[i])
-			var win := "   ★" if best == score and count > 1 else ""
-			_text("Gracz %d    %d tys. zł%s" % [i + 1, score, win], 18, MINT if best == score else LIGHT)
-		_text("Saldo + 5 tys. zł za każdą gwiazdkę. Najwyższy wynik wygrywa, równy oznacza remis.", 14, MUTED)
-		_button(info, "Zagraj ponownie", _start.bind(count), true)
+		_summary()
 	else:
-		var player: Dictionary = game.players[game.active]
-		_text("Gracz %d    ·    %d tys. zł" % [game.active + 1, player.cash], 21, ACCENT)
-		_text("Pensja %d tys.   ·   Gwiazdki %d   ·   Osłona %s" % [player.salary, player.stars, "tak" if player.shield else "nie"], 14, LIGHT)
+		var player := game.players[game.active]
+		_score_card(player)
 		if game.pending:
-			var node: Dictionary = fields[game.last_field]
-			var status := "Do przejścia %d" % game.remaining if game.remaining else "Koniec ruchu"
-			_text("Pole %03d    ·    %s" % [node.nr, status], 14, MUTED)
-			_text(node.nazwa, 18, MINT)
-			for i in node.opcje.size():
-				var option: Dictionary = node.opcje[i]
-				_button(info, "%s\n%s" % [option.etykieta, option.opis], _choose.bind(i))
+			_decide(player)
 		else:
-			_button(info, "Rzuć kostką", _roll, true)
+			_button(info, "Rzuć kostką", _roll, ACCENT)
 	if not game.log_entries.is_empty():
-		_text(" ".join(game.log_entries), 15, MUTED)
+		var log_box := _stack(_card(info, PASTELS.puchar if game.completed_set else SOFT))
+		var headline := "Gracz %d   ·   Rzut %d" % [game.last_player + 1, game.last_roll]
+		if game.completed_set:
+			headline += "   ·   Nowy komplet!"
+		_text(log_box, headline, 16, TEAL)
+		_text(log_box, "  ".join(game.log_entries), 15)
 	if not game.finished and count > 1:
 		for i in count:
 			if i != game.active:
-				var p: Dictionary = game.players[i]
+				var p := game.players[i]
 				var pos := "Meta" if p.done else "Pole %03d" % fields[p.at].nr
-				_text("%d   ·   %s   ·   %d tys. zł   ·   %d ★" % [i + 1, pos, p.cash, p.stars], 15, MUTED)
-	var row := _row()
+				_text(info, "Gracz %d   ·   %s   ·   %d pkt   ·   %d mon." % [i + 1, pos, game.score(p), p.moneta], 14, MUTED)
+	var row := _row(info)
 	if not game.finished:
-		var pos: int = game.players[game.active].at
-		_button(row, "Pokaż pionek", _select.bind(pos, true))
-	_button(row, "Zakończ test", _exit_game)
+		_button(row, "Mój pionek", _select.bind(game.players[game.active].at, true))
+	_button(row, "Zakończ", _exit_game)
 	if not game.pending or selected != game.last_field:
-		info.add_child(HSeparator.new())
 		_field_info()

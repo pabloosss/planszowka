@@ -1,285 +1,287 @@
-# Co robi każde pole?
+# Album życia · wszystkie pola
 
-Wyszukaj numer z planszy, np. **116**. Numery identyfikują pola. Kolumna „Dalej” pokazuje, dokąd ruszyć po wizycie na tym polu. Na rozwidleniu stosujesz efekt jednej wybranej drogi i wykorzystujesz pozostałe oczka. Długość drogi obejmuje pole, na którym drogi znów się łączą.
+[Zasady gry](README.md) · [Pełna plansza](Trasa.svg)
 
-**Postój** oznacza, że działanie uruchamia się wyłącznie na końcu ruchu. **Wejście** oznacza też przejście w trakcie rzutu. Gwiazdka daje 5 tys. zł na mecie. Podwyżka zwiększa wszystkie kolejne wypłaty. Przy ryzyku drugi rzut wpływa tylko na pieniądze. Wydatki wynikające z wyboru gracza nie podlegają osłonie.
+Dotknij pola na planszy w grze, by poznać jego numer i nazwę. **Postój** działa tylko wtedy, gdy właśnie tu kończysz ruch. **Wejście** działa również przy mijaniu. Po wyborze drogi wykorzystujesz resztę oczek.
 
-[Pełne zasady](README.md) · [Otwórz mapę](Trasa.svg)
+Każda naklejka daje 1 punkt. Za komplet trzech różnych gra dodaje 2 punkty. Gdy zbierzesz 3 monety, od razu wybierz dowolną naklejkę.
 
-| Wybór | Pole | Możliwe drogi |
-|---|---:|---|
-| Co po szkole? | 17 | Studia / Praca / Fach |
-| Jak przekroczysz góry? | 56 | Grań / Dolina |
-| Stawiasz na siebie? | 86 | Kariera / Firma |
-| Na co poświęcisz czas? | 118 | Rodzina / Podróże |
-| Weekend nad rzeką | 150 | Targ / Festyn |
-| Co zrobisz z nadwyżką? | 171 | Inwestycje / Oszczędności |
-| Którędy do portu? | 203 | Regaty / Prom |
+## Siedem rozwidleń
+
+| Pole | Pytanie | Droga i nagroda |
+|---:|---|---|
+| 17 | Co po szkole? | **Studia** +1 puchar<br>**Praca** +2 monety<br>**Fach** +1 przygoda |
+| 56 | Jak pokonasz góry? | **Grań** +1 przygoda<br>**Dolina** +3 serca |
+| 86 | Jak chcesz pracować? | **Kariera** +1 puchar<br>**Firma** +2 monety |
+| 118 | Co robisz po pracy? | **Rodzina** +1 serce<br>**Podróże** +1 przygoda |
+| 150 | Weekend nad rzeką | **Targ** +2 monety<br>**Festyn** +1 przygoda |
+| 171 | Czas na własne marzenie | **Pasja** +1 puchar<br>**Dom** +1 serce |
+| 203 | Ostatnia przeprawa | **Regaty** +1 puchar<br>**Prom** +3 serca |
 
 ## 1–17 · Młodość
 
-| Nr | Miejsce i rodzaj pola | Kiedy | Działanie | Dalej |
+| Nr | Miejsce i symbol | Kiedy | Działanie | Dalej |
 |---:|---|---|---|---|
-| 1 | **Klucze do pierwszego mieszkania**<br>Start | Start | Zaczynasz z 20 tys. zł, bez pensji, gwiazdek i osłony. Rzuć kostką i rusz w stronę szkoły. | 2 |
-| 2 | **Pierwsze wakacyjne zlecenie**<br>Zarobek | Postój | +2 tys. zł. | 3 |
-| 3 | **Naprawa zniszczonego roweru**<br>Wydatek | Postój | −1 tys. zł. | 4 |
-| 4 | **Wyprzedaż starych gier**<br>Zarobek | Postój | +3 tys. zł. | 5 |
-| 5 | **Puchar szkolnej ligi**<br>Wspomnienie | Postój | +1 ★. | 6 |
-| 6 | **Wolna sobota**<br>Decyzja | Postój | **Roznieś ulotki** → +3 tys. zł.<br>**Zagraj koncert** → +1 ★, rzut 1–3 → −4 tys. zł, 4–6 → +1 tys. zł. | 7 |
-| 7 | **Naprawa telefonu**<br>Wydatek | Postój | −2 tys. zł. | 8 |
-| 8 | **Sąsiedzka pomoc**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 9 |
-| 9 | **Konkurs na szkolny mural**<br>Ryzyko | Postój | Rzut 1–3 → −1 tys. zł, 4–6 → +4 tys. zł. | 10 |
-| 10 | **Korepetycje z matematyki**<br>Zarobek | Postój | +3 tys. zł. | 11 |
-| 11 | **Szkolna wymiana za granicą**<br>Wydatek | Postój | −2 tys. zł. | 12 |
-| 12 | **Pożegnanie z klasą**<br>Wspomnienie | Postój | +1 ★. | 13 |
-| 13 | **Sezon w lodziarni**<br>Zarobek | Postój | +4 tys. zł. | 14 |
-| 14 | **Nagroda za projekt**<br>Decyzja | Postój | **Weź gotówkę** → +2 tys. zł.<br>**Wybierz polisę** → Otrzymujesz osłonę (maks. 1). | 15 |
-| 15 | **Pierwsze samodzielne zakupy**<br>Wydatek | Postój | −3 tys. zł. | 16 |
-| 16 | **Garażowa licytacja**<br>Ryzyko | Postój | Rzut 1–3 → −2 tys. zł, 4–6 → +6 tys. zł. | 17 |
-| 17 | **Co po szkole?**<br>Rozdroże | Wejście | **Studia** → 14 pól • −12 tys. zł, pensja +6 tys. zł od najbliższej wypłaty.<br>**Praca** → 11 pól • +10 tys. zł, pensja +3 tys. zł od najbliższej wypłaty.<br>**Fach** → 13 pól • +1 tys. zł, pensja +4 tys. zł od najbliższej wypłaty, otrzymujesz osłonę (maks. 1). | 18 / 31 / 41 |
+| 1 | **Pierwsza strona**<br>Start | Start | Zaczynasz z jedną monetą i pustym albumem. Rzuć kostką. | 2 |
+| 2 | **Kieszonkowe**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 3 |
+| 3 | **Piknik z przyjaciółmi**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 4 |
+| 4 | **Pierwsza noc pod namiotem**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 5 |
+| 5 | **Puchar szkolnej ligi**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 6 |
+| 6 | **Kapsuła czasu**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 7 |
+| 7 | **Zgubiony bilet**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 8 |
+| 8 | **Pomoc sąsiadce**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 9 |
+| 9 | **Szkolny mural**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 10 |
+| 10 | **Korepetycje z matematyki**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 11 |
+| 11 | **Wymiana szkolna**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 12 |
+| 12 | **Pożegnanie z klasą**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 13 |
+| 13 | **Sezon w lodziarni**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 14 |
+| 14 | **Projekt roku**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 15 |
+| 15 | **List z przyszłości**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 16 |
+| 16 | **Pierwsza podróż solo**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 17 |
+| 17 | **Co po szkole?**<br>Rozdroże | Wejście | **Studia** +1 puchar<br>**Praca** +2 monety<br>**Fach** +1 przygoda | Studia 18<br>Praca 31<br>Fach 41 |
 
 ## 18–56 · Pierwszy zawód
 
-| Nr | Miejsce i rodzaj pola | Kiedy | Działanie | Dalej |
+| Nr | Miejsce i symbol | Kiedy | Działanie | Dalej |
 |---:|---|---|---|---|
-| 18 | **Kaucja za akademik**<br>Wydatek | Postój | −3 tys. zł. | 19 |
-| 19 | **Stypendium rektora**<br>Zarobek | Postój | +5 tys. zł. | 20 |
-| 20 | **Noc w laboratorium**<br>Ryzyko | Postój | Rzut 1–3 → −3 tys. zł, 4–6 → +6 tys. zł. | 21 |
-| 21 | **Studencki klub filmowy**<br>Wspomnienie | Postój | +1 ★. | 22 |
-| 22 | **Praktyki w redakcji**<br>Decyzja | Postój | **Pisz na zlecenie** → +4 tys. zł.<br>**Zostań na stałe** → Pensja +1 tys. zł od najbliższej wypłaty, rzut 1–3 → −7 tys. zł, 4–6 → +2 tys. zł. | 23 |
-| 23 | **Koszt podręczników**<br>Wydatek | Postój | −2 tys. zł. | 24 |
-| 24 | **Ubezpieczenie studenckie**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 25 |
-| 25 | **Płatny staż**<br>Zarobek | Postój | +4 tys. zł. | 26 |
-| 26 | **Poprawka egzaminu**<br>Wydatek | Postój | −3 tys. zł. | 27 |
-| 27 | **Publikacja w czasopiśmie**<br>Ryzyko | Postój | Rzut 1–3 → −2 tys. zł, 4–6 → +6 tys. zł. | 28 |
-| 28 | **Zwrot za akademik**<br>Zarobek | Postój | +3 tys. zł. | 29 |
-| 29 | **Druk pracy dyplomowej**<br>Wydatek | Postój | −2 tys. zł. | 30 |
-| 30 | **Obrona z wyróżnieniem**<br>Wspomnienie | Postój | +1 ★. | 53 |
-| 31 | **Premia powitalna**<br>Zarobek | Postój | +3 tys. zł. | 32 |
-| 32 | **Dojazd do pracy**<br>Wydatek | Postój | −2 tys. zł. | 33 |
-| 33 | **Napiwki za obsługę**<br>Ryzyko | Postój | Rzut 1–3 → −2 tys. zł, 4–6 → +5 tys. zł. | 34 |
-| 34 | **Kurs po godzinach**<br>Decyzja | Postój | **Weź nadgodziny** → +4 tys. zł.<br>**Opłać kurs** → Pensja +1 tys. zł od najbliższej wypłaty, rzut 1–3 → −7 tys. zł, 4–6 → +2 tys. zł. | 35 |
-| 35 | **Odzież służbowa**<br>Wydatek | Postój | −2 tys. zł. | 36 |
-| 36 | **Pochwała od klienta**<br>Wspomnienie | Postój | +1 ★. | 37 |
-| 37 | **Ubezpieczenie grupowe**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 38 |
-| 38 | **Inwentaryzacja nocna**<br>Zarobek | Postój | +4 tys. zł. | 39 |
-| 39 | **Potrącenie za błąd**<br>Wydatek | Postój | −3 tys. zł. | 40 |
-| 40 | **Premia frekwencyjna**<br>Zarobek | Postój | +5 tys. zł. | 53 |
-| 41 | **Skrzynka narzędziowa**<br>Wydatek | Postój | −3 tys. zł. | 42 |
-| 42 | **Pierwszy naprawiony rower**<br>Zarobek | Postój | +4 tys. zł. | 43 |
-| 43 | **Uszkodzona wiertarka**<br>Wydatek | Postój | −3 tys. zł. | 44 |
-| 44 | **Projekt na wystawę**<br>Wspomnienie | Postój | +1 ★. | 45 |
-| 45 | **Szkolenie u mistrza**<br>Decyzja | Postój | **Weź zlecenie** → +4 tys. zł.<br>**Opłać egzamin** → Pensja +1 tys. zł od najbliższej wypłaty, rzut 1–3 → −7 tys. zł, 4–6 → +2 tys. zł. | 46 |
-| 46 | **Odbiór złomu**<br>Zarobek | Postój | +3 tys. zł. | 47 |
-| 47 | **Wycena renowacji**<br>Ryzyko | Postój | Rzut 1–3 → −3 tys. zł, 4–6 → +7 tys. zł. | 48 |
-| 48 | **Zapasowa część**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 49 |
-| 49 | **Zakup materiałów**<br>Wydatek | Postój | −2 tys. zł. | 50 |
-| 50 | **Naprawa pieca**<br>Zarobek | Postój | +5 tys. zł. | 51 |
-| 51 | **Przegląd sprzętu**<br>Wydatek | Postój | −2 tys. zł. | 52 |
-| 52 | **Dyplom czeladnika**<br>Wspomnienie | Postój | +1 ★. | 53 |
-| 53 | **Pierwsza wypłata**<br>Wypłata | Wejście | Otrzymujesz aktualną pensję. | 54 |
-| 54 | **Przeprowadzka bliżej pracy**<br>Wydatek | Postój | −3 tys. zł. | 55 |
-| 55 | **Rozmowa o podwyżce**<br>Awans | Postój | Pensja +1 tys. zł od najbliższej wypłaty. | 56 |
-| 56 | **Jak przekroczysz góry?**<br>Rozdroże | Wejście | **Grań** → 18 pól • −5 tys. zł, +1 ★.<br>**Dolina** → 8 pól • +5 tys. zł, otrzymujesz osłonę (maks. 1). | 57 / 74 |
+| 18 | **Kaucja za akademik**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 19 |
+| 19 | **Stypendium rektora**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 20 |
+| 20 | **Noc w laboratorium**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 21 |
+| 21 | **Klub filmowy**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 22 |
+| 22 | **Płatne praktyki**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 23 |
+| 23 | **Zdany egzamin**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 24 |
+| 24 | **Paczka z domu**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 25 |
+| 25 | **Praca w kawiarni**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 26 |
+| 26 | **Poprawka**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 27 |
+| 27 | **Pierwsza publikacja**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 28 |
+| 28 | **Przyjaźń z akademika**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 29 |
+| 29 | **Wyjazd na wykopaliska**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 30 |
+| 30 | **Obrona dyplomu**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 53 |
+| 31 | **Pierwsza pochwała od szefa**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 32 |
+| 32 | **Nowa ekipa**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 33 |
+| 33 | **Niespodzianka od klienta**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 34 |
+| 34 | **Kurs po godzinach**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 35 |
+| 35 | **Nocna zmiana w obserwatorium**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 36 |
+| 36 | **Kawa z mentorem**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 37 |
+| 37 | **Pierwsza delegacja**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 38 |
+| 38 | **Pierwszy wyjazd służbowym autem**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 39 |
+| 39 | **Pracownik miesiąca**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 40 |
+| 40 | **Wspólne świętowanie**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 53 |
+| 41 | **Pierwsze zlecenie**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 42 |
+| 42 | **Naprawiony rower**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 43 |
+| 43 | **Pęknięte wiertło**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 44 |
+| 44 | **Targi wynalazków**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 45 |
+| 45 | **Nauka u dziadka**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 46 |
+| 46 | **Sprzedaż odnowionego stołu**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 47 |
+| 47 | **Wyprawa po części**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 48 |
+| 48 | **Skrzynka po mistrzu**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 49 |
+| 49 | **Warsztat z przyjacielem**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 50 |
+| 50 | **Naprawa pieca**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 51 |
+| 51 | **Własny wynalazek**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 52 |
+| 52 | **Dyplom czeladnika**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 53 |
+| 53 | **Pierwsza wypłata**<br>Wypłata | Wejście | Dostajesz monetę, nawet gdy tylko przechodzisz przez to pole. | 54 |
+| 54 | **Parapetówka**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 55 |
+| 55 | **Pierwszy awans**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 56 |
+| 56 | **Jak pokonasz góry?**<br>Rozdroże | Wejście | **Grań** +1 przygoda<br>**Dolina** +3 serca | Grań 57<br>Dolina 74 |
 
 ## 57–86 · W górach
 
-| Nr | Miejsce i rodzaj pola | Kiedy | Działanie | Dalej |
+| Nr | Miejsce i symbol | Kiedy | Działanie | Dalej |
 |---:|---|---|---|---|
-| 57 | **Wynajem raków**<br>Wydatek | Postój | −4 tys. zł. | 58 |
-| 58 | **Zapasowa lina**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 59 |
-| 59 | **Wschód słońca na szczycie**<br>Wspomnienie | Postój | +1 ★. | 60 |
-| 60 | **Konkurs fotografii górskiej**<br>Ryzyko | Postój | Rzut 1–3 → −5 tys. zł, 4–6 → +9 tys. zł. | 61 |
-| 61 | **Dyżur w schronisku**<br>Zarobek | Postój | +4 tys. zł. | 62 |
-| 62 | **Wolne popołudnie na szlaku**<br>Decyzja | Postój | **Poprowadź grupę** → +3 tys. zł.<br>**Zdobądź drugi szczyt** → +1 ★, rzut 1–3 → −5 tys. zł, 4–6 → +2 tys. zł. | 63 |
-| 63 | **Naprawa plecaka**<br>Wydatek | Postój | −3 tys. zł. | 64 |
-| 64 | **Zlecenie od parku narodowego**<br>Zarobek | Postój | +5 tys. zł. | 65 |
-| 65 | **Ostatni wyciąg**<br>Ryzyko | Postój | Rzut 1–3 → −6 tys. zł, 4–6 → +8 tys. zł. | 66 |
-| 66 | **Noc pod gwiazdami**<br>Wspomnienie | Postój | +1 ★. | 67 |
-| 67 | **Opłata za nocleg**<br>Wydatek | Postój | −4 tys. zł. | 68 |
-| 68 | **Patrol ratowników**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 69 |
-| 69 | **Sprzedaż zdjęć z wyprawy**<br>Zarobek | Postój | +4 tys. zł. | 70 |
-| 70 | **Burza na przełęczy**<br>Ryzyko | Postój | Rzut 1–3 → −8 tys. zł, 4–6 → +10 tys. zł. | 71 |
-| 71 | **Przeprawa przez potok**<br>Wydatek | Postój | −3 tys. zł. | 72 |
-| 72 | **Górski medal**<br>Wspomnienie | Postój | +1 ★. | 73 |
-| 73 | **Zwrot kaucji za kijki**<br>Zarobek | Postój | +2 tys. zł. | 81 |
-| 74 | **Karnet na cały sezon**<br>Wydatek | Postój | −3 tys. zł. | 75 |
-| 75 | **Dostawa paczek do wsi**<br>Zarobek | Postój | +3 tys. zł. | 76 |
-| 76 | **Obiad w gospodzie**<br>Wydatek | Postój | −2 tys. zł. | 77 |
-| 77 | **Dzień w sadzie**<br>Zarobek | Postój | +3 tys. zł. | 78 |
-| 78 | **Na starym dworcu**<br>Decyzja | Postój | **Oddaj bilet** → +2 tys. zł.<br>**Weź bilet na koncert** → +1 ★, rzut 1–3 → −6 tys. zł, 4–6 → +1 tys. zł. | 79 |
-| 79 | **Naprawa koła**<br>Wydatek | Postój | −3 tys. zł. | 80 |
-| 80 | **Drobne zakupy dla sąsiada**<br>Zarobek | Postój | +2 tys. zł. | 81 |
-| 81 | **Pensja po powrocie**<br>Wypłata | Wejście | Otrzymujesz aktualną pensję. | 82 |
-| 82 | **Pośrednik mieszkaniowy**<br>Wydatek | Postój | −4 tys. zł. | 83 |
-| 83 | **Rekomendacja szefa**<br>Awans | Postój | Pensja +1 tys. zł od najbliższej wypłaty. | 84 |
-| 84 | **Zwrot za delegację**<br>Zarobek | Postój | +3 tys. zł. | 85 |
-| 85 | **Zagubiona walizka**<br>Ryzyko | Postój | Rzut 1–3 → −5 tys. zł, 4–6 → +6 tys. zł. | 86 |
-| 86 | **Stawiasz na siebie?**<br>Rozdroże | Wejście | **Kariera** → 14 pól • Pensja +2 tys. zł od najbliższej wypłaty.<br>**Firma** → 15 pól • Pensja +3 tys. zł od najbliższej wypłaty, rzut 1–3 → −11 tys. zł, 4–6 → +3 tys. zł. | 87 / 100 |
+| 57 | **Zgubione kijki**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 58 |
+| 58 | **Pomoc w schronisku**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 59 |
+| 59 | **Wschód słońca na szczycie**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 60 |
+| 60 | **Konkurs fotografii górskiej**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 61 |
+| 61 | **Wieczór z turystami**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 62 |
+| 62 | **Przejście grani**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 63 |
+| 63 | **Szycie plecaków na zamówienie**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 64 |
+| 64 | **Praca w parku narodowym**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 65 |
+| 65 | **Tajemnicza jaskinia**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 66 |
+| 66 | **Noc pod gwiazdami**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 67 |
+| 67 | **Zniszczone buty**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 68 |
+| 68 | **Wspólny powrót ze szlaku**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 69 |
+| 69 | **Sprzedaż zdjęć z wyprawy**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 70 |
+| 70 | **Burza na przełęczy**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 71 |
+| 71 | **Dyżur przy wyciągu**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 72 |
+| 72 | **Górski medal**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 73 |
+| 73 | **Przeprawa przez strumień**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 81 |
+| 74 | **Kolejka linowa**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 75 |
+| 75 | **Dostawa do wsi**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 76 |
+| 76 | **Obiad w gospodzie**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 77 |
+| 77 | **Dzień w sadzie**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 78 |
+| 78 | **Na starym dworcu**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 79 |
+| 79 | **Naprawa koła**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 80 |
+| 80 | **Nowi znajomi w dolinie**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 81 |
+| 81 | **Powrót do miasta**<br>Wypłata | Wejście | Dostajesz monetę, nawet gdy tylko przechodzisz przez to pole. | 82 |
+| 82 | **Pierwsze własne mieszkanie**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 83 |
+| 83 | **Rekomendacja szefa**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 84 |
+| 84 | **Zwrot za delegację**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 85 |
+| 85 | **Zagubiona walizka**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 86 |
+| 86 | **Jak chcesz pracować?**<br>Rozdroże | Wejście | **Kariera** +1 puchar<br>**Firma** +2 monety | Kariera 87<br>Firma 100 |
 
 ## 87–118 · Miasto i praca
 
-| Nr | Miejsce i rodzaj pola | Kiedy | Działanie | Dalej |
+| Nr | Miejsce i symbol | Kiedy | Działanie | Dalej |
 |---:|---|---|---|---|
-| 87 | **Lunch służbowy**<br>Wydatek | Postój | −3 tys. zł. | 88 |
-| 88 | **Udana prezentacja**<br>Zarobek | Postój | +4 tys. zł. | 89 |
-| 89 | **Dodatkowe świadczenia**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 90 |
-| 90 | **Kierownik zespołu**<br>Awans | Postój | Pensja +1 tys. zł od najbliższej wypłaty. | 91 |
-| 91 | **Nowy garnitur**<br>Wydatek | Postój | −4 tys. zł. | 92 |
-| 92 | **Pochwała na forum firmy**<br>Wspomnienie | Postój | +1 ★. | 93 |
-| 93 | **Delegacja do stolicy**<br>Decyzja | Postój | **Odbierz ryczałt** → +3 tys. zł.<br>**Weź udział w konkursie** → Rzut 1–3 → −3 tys. zł, 4–6 → +10 tys. zł. | 94 |
-| 94 | **Rozliczenie paliwa**<br>Zarobek | Postój | +3 tys. zł. | 95 |
-| 95 | **Budżet reprezentacyjny**<br>Wydatek | Postój | −3 tys. zł. | 96 |
-| 96 | **Zamknięcie projektu**<br>Zarobek | Postój | +5 tys. zł. | 97 |
-| 97 | **Kurs językowy**<br>Wydatek | Postój | −4 tys. zł. | 98 |
-| 98 | **Jubileusz w firmie**<br>Wspomnienie | Postój | +1 ★. | 99 |
-| 99 | **Dodatek za zastępstwo**<br>Zarobek | Postój | +3 tys. zł. | 114 |
-| 100 | **Szyld nad wejściem**<br>Wydatek | Postój | −5 tys. zł. | 101 |
-| 101 | **Pierwszy kontrakt**<br>Zarobek | Postój | +8 tys. zł. | 102 |
-| 102 | **Wahania cen dostaw**<br>Ryzyko | Postój | Rzut 1–3 → −6 tys. zł, 4–6 → +12 tys. zł. | 103 |
-| 103 | **Zalany lokal**<br>Wydatek | Postój | −6 tys. zł. | 104 |
-| 104 | **Rozszerzenie usług**<br>Awans | Postój | Pensja +1 tys. zł od najbliższej wypłaty. | 105 |
-| 105 | **Oferta hurtowni**<br>Decyzja | Postój | **Sprzedaj nadwyżkę** → +4 tys. zł.<br>**Zamów cały kontener** → Rzut 1–3 → −7 tys. zł, 4–6 → +16 tys. zł. | 106 |
-| 106 | **Zaległa faktura**<br>Wydatek | Postój | −5 tys. zł. | 107 |
-| 107 | **Przedsiębiorca roku**<br>Wspomnienie | Postój | +1 ★. | 108 |
-| 108 | **Przetarg miejski**<br>Ryzyko | Postój | Rzut 1–3 → −9 tys. zł, 4–6 → +15 tys. zł. | 109 |
-| 109 | **Wynajem magazynu**<br>Wydatek | Postój | −6 tys. zł. | 110 |
-| 110 | **Duży klient**<br>Zarobek | Postój | +9 tys. zł. | 111 |
-| 111 | **Gwarancja na sprzęt**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 112 |
-| 112 | **Kontrola instalacji**<br>Wydatek | Postój | −3 tys. zł. | 113 |
-| 113 | **Wynik sprzedaży**<br>Ryzyko | Postój | Rzut 1–3 → −4 tys. zł, 4–6 → +10 tys. zł. | 114 |
-| 114 | **Rozliczenie kwartału**<br>Wypłata | Wejście | Otrzymujesz aktualną pensję. | 115 |
-| 115 | **Roczny abonament parkingowy**<br>Wydatek | Postój | −3 tys. zł. | 116 |
-| 116 | **Lokal przy moście**<br>Decyzja | Postój | **Podnajmij miejsce** → +3 tys. zł.<br>**Kup lokal na wynajem** → −8 tys. zł, pensja +3 tys. zł od najbliższej wypłaty, rzut 1–3 → −4 tys. zł, 4–6 → +3 tys. zł. | 117 |
-| 117 | **Zlecenie z ratusza**<br>Zarobek | Postój | +5 tys. zł. | 118 |
-| 118 | **Na co poświęcisz czas?**<br>Rozdroże | Wejście | **Rodzina** → 11 pól • −1 tys. zł, +2 ★.<br>**Podróże** → 12 pól • −1 tys. zł, +1 ★, otrzymujesz osłonę (maks. 1). | 119 / 129 |
+| 87 | **Lunch z zespołem**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 88 |
+| 88 | **Udana prezentacja**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 89 |
+| 89 | **Dodatek urlopowy**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 90 |
+| 90 | **Własny zespół**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 91 |
+| 91 | **Zgubiony identyfikator**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 92 |
+| 92 | **Pochwała na forum firmy**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 93 |
+| 93 | **Delegacja do stolicy**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 94 |
+| 94 | **Zwrot za paliwo**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 95 |
+| 95 | **Koperta od dyrektora**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 96 |
+| 96 | **Zakończony projekt**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 97 |
+| 97 | **Staż za granicą**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 98 |
+| 98 | **Jubileusz w firmie**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 99 |
+| 99 | **Zastępstwo w weekend**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 114 |
+| 100 | **Szyld z własnym logo**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 101 |
+| 101 | **Pierwszy kontrakt**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 102 |
+| 102 | **Niespodziewana dostawa**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 103 |
+| 103 | **Znajomi pomagają z remontem**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 104 |
+| 104 | **Otwarcie nowej pracowni**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 105 |
+| 105 | **Udany kiermasz**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 106 |
+| 106 | **Awaria kasy**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 107 |
+| 107 | **Przedsiębiorca roku**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 108 |
+| 108 | **Przetarg miejski**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 109 |
+| 109 | **Wyprawa po inspiracje**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 110 |
+| 110 | **Duży klient**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 111 |
+| 111 | **Impreza dla ekipy**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 112 |
+| 112 | **Wyjazd na targi**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 113 |
+| 113 | **Rekord sprzedaży**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 114 |
+| 114 | **Koniec kwartału**<br>Wypłata | Wejście | Dostajesz monetę, nawet gdy tylko przechodzisz przez to pole. | 115 |
+| 115 | **Praca przy festiwalu**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 116 |
+| 116 | **Odkrycie kawiarni pod mostem**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 117 |
+| 117 | **Wyróżnienie od burmistrza**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 118 |
+| 118 | **Co robisz po pracy?**<br>Rozdroże | Wejście | **Rodzina** +1 serce<br>**Podróże** +1 przygoda | Rodzina 119<br>Podróże 129 |
 
 ## 119–150 · Po godzinach
 
-| Nr | Miejsce i rodzaj pola | Kiedy | Działanie | Dalej |
+| Nr | Miejsce i symbol | Kiedy | Działanie | Dalej |
 |---:|---|---|---|---|
-| 119 | **Wspólny obiad**<br>Wydatek | Postój | −3 tys. zł. | 120 |
-| 120 | **Rodzinny album**<br>Wspomnienie | Postój | +1 ★. | 121 |
-| 121 | **Wsparcie bliskich**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 122 |
-| 122 | **Remont kuchni**<br>Decyzja | Postój | **Zleć ekipie** → −4 tys. zł.<br>**Zrób samodzielnie** → Rzut 1–3 → −7 tys. zł, 4–6 → +1 tys. zł. | 123 |
-| 123 | **Pomoc przy przeprowadzce**<br>Zarobek | Postój | +4 tys. zł. | 124 |
-| 124 | **Dom z ogrodem**<br>Decyzja | Postój | **Wynajmij garaż** → +3 tys. zł.<br>**Zbuduj domek na drzewie** → +1 ★, rzut 1–3 → −5 tys. zł, 4–6 → +2 tys. zł. | 125 |
-| 125 | **Rocznica ślubu**<br>Wspomnienie | Postój | +1 ★. | 126 |
-| 126 | **Zakup mebli**<br>Wydatek | Postój | −4 tys. zł. | 127 |
-| 127 | **Wyprzedaż na podwórku**<br>Zarobek | Postój | +4 tys. zł. | 128 |
-| 128 | **Zjazd rodzinny**<br>Wspomnienie | Postój | +1 ★. | 140 |
-| 129 | **Bilet lotniczy**<br>Wydatek | Postój | −4 tys. zł. | 130 |
-| 130 | **Nocny targ**<br>Ryzyko | Postój | Rzut 1–3 → −5 tys. zł, 4–6 → +10 tys. zł. | 131 |
-| 131 | **Zdjęcie z wyprawy**<br>Wspomnienie | Postój | +1 ★. | 132 |
-| 132 | **Praca przy zbiorach**<br>Zarobek | Postój | +5 tys. zł. | 133 |
-| 133 | **Dopłata za bagaż**<br>Wydatek | Postój | −4 tys. zł. | 134 |
-| 134 | **Nad jeziorem**<br>Decyzja | Postój | **Wypożycz kajak turystom** → +3 tys. zł.<br>**Wystartuj w zawodach** → Rzut 1–3 → −4 tys. zł, 4–6 → +12 tys. zł. | 135 |
-| 135 | **Festiwal w porcie**<br>Wspomnienie | Postój | +1 ★. | 136 |
-| 136 | **Zwrot za opóźnienie**<br>Zarobek | Postój | +5 tys. zł. | 137 |
-| 137 | **Zmiana rezerwacji**<br>Wydatek | Postój | −5 tys. zł. | 138 |
-| 138 | **Pocztówki z trasy**<br>Zarobek | Postój | +4 tys. zł. | 139 |
-| 139 | **Spotkanie po latach**<br>Wspomnienie | Postój | +1 ★. | 140 |
-| 140 | **Pensja przed weekendem**<br>Wypłata | Wejście | Otrzymujesz aktualną pensję. | 141 |
-| 141 | **Prowadzenie spływu**<br>Zarobek | Postój | +5 tys. zł. | 142 |
-| 142 | **Mandat za złe cumowanie**<br>Wydatek | Postój | −4 tys. zł. | 143 |
-| 143 | **Odnowienie polisy**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 144 |
-| 144 | **Festyn kajakowy**<br>Ryzyko | Postój | Rzut 1–3 → −6 tys. zł, 4–6 → +10 tys. zł. | 145 |
-| 145 | **Zagubione wiosło**<br>Wydatek | Postój | −3 tys. zł. | 146 |
-| 146 | **Awans na koordynatora**<br>Awans | Postój | Pensja +1 tys. zł od najbliższej wypłaty. | 147 |
-| 147 | **Wieczór przy ognisku**<br>Wspomnienie | Postój | +1 ★. | 148 |
-| 148 | **Przystań**<br>Decyzja | Postój | **Odbierz napiwki** → +3 tys. zł.<br>**Wynajmij łódź do połowu** → Rzut 1–3 → −5 tys. zł, 4–6 → +12 tys. zł. | 149 |
-| 149 | **Opłata mostowa**<br>Wydatek | Postój | −2 tys. zł. | 150 |
-| 150 | **Weekend nad rzeką**<br>Rozdroże | Wejście | **Targ** → 9 pól • +7 tys. zł.<br>**Festyn** → 11 pól • −1 tys. zł, +1 ★. | 151 / 159 |
+| 119 | **Niedzielny obiad**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 120 |
+| 120 | **Rodzinny album**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 121 |
+| 121 | **Wyprzedaż na podwórku**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 122 |
+| 122 | **Samodzielny remont**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 123 |
+| 123 | **Pomoc przy przeprowadzce**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 124 |
+| 124 | **Noc w domku na drzewie**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 125 |
+| 125 | **Rocznica ślubu**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 126 |
+| 126 | **Stłuczona szyba**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 127 |
+| 127 | **Tajemnica strychu**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 128 |
+| 128 | **Zjazd rodzinny**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 140 |
+| 129 | **Pierwszy lot**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 130 |
+| 130 | **Nocny targ**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 131 |
+| 131 | **Zdjęcie z safari**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 132 |
+| 132 | **Praca przy zbiorach**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 133 |
+| 133 | **Bagaż ponad limit**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 134 |
+| 134 | **Spływ kajakowy**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 135 |
+| 135 | **Przyjaciele z hostelu**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 136 |
+| 136 | **Bilet w ciemno**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 137 |
+| 137 | **Spóźniony samolot**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 138 |
+| 138 | **Zdobyta odznaka podróżnika**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 139 |
+| 139 | **Spotkanie po latach**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 140 |
+| 140 | **Początek weekendu**<br>Wypłata | Wejście | Dostajesz monetę, nawet gdy tylko przechodzisz przez to pole. | 141 |
+| 141 | **Rejs po rzece**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 142 |
+| 142 | **Mandat za złe cumowanie**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 143 |
+| 143 | **Ratowanie psa**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 144 |
+| 144 | **Wygrane zawody kajakowe**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 145 |
+| 145 | **Butelka z wiadomością**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 146 |
+| 146 | **Praca w porcie**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 147 |
+| 147 | **Wieczór przy ognisku**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 148 |
+| 148 | **Skok do wody**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 149 |
+| 149 | **Opłata mostowa**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 150 |
+| 150 | **Weekend nad rzeką**<br>Rozdroże | Wejście | **Targ** +2 monety<br>**Festyn** +1 przygoda | Targ 151<br>Festyn 159 |
 
 ## 151–171 · Weekend nad rzeką
 
-| Nr | Miejsce i rodzaj pola | Kiedy | Działanie | Dalej |
+| Nr | Miejsce i symbol | Kiedy | Działanie | Dalej |
 |---:|---|---|---|---|
-| 151 | **Czynsz za stoisko**<br>Wydatek | Postój | −3 tys. zł. | 152 |
-| 152 | **Kosze pełne owoców**<br>Zarobek | Postój | +4 tys. zł. | 153 |
-| 153 | **Ulewa na bazarze**<br>Wydatek | Postój | −4 tys. zł. | 154 |
-| 154 | **Dostawa miodu**<br>Zarobek | Postój | +3 tys. zł. | 155 |
-| 155 | **Wyprzedaż książek**<br>Zarobek | Postój | +3 tys. zł. | 156 |
-| 156 | **Kiosk z lemoniadą**<br>Decyzja | Postój | **Sprzedaj zapas** → +3 tys. zł.<br>**Zostań na wieczór** → Rzut 1–3 → −3 tys. zł, 4–6 → +10 tys. zł. | 157 |
-| 157 | **Sprzątanie placu**<br>Wydatek | Postój | −3 tys. zł. | 158 |
-| 158 | **Zamówienie od restauracji**<br>Zarobek | Postój | +4 tys. zł. | 169 |
-| 159 | **Bilet wstępu**<br>Wydatek | Postój | −4 tys. zł. | 160 |
-| 160 | **Diabelski młyn**<br>Wspomnienie | Postój | +1 ★. | 161 |
-| 161 | **Turniej rzutów do celu**<br>Ryzyko | Postój | Rzut 1–3 → −4 tys. zł, 4–6 → +10 tys. zł. | 162 |
-| 162 | **Wynajem maszyny do waty cukrowej**<br>Wydatek | Postój | −3 tys. zł. | 163 |
-| 163 | **Parada uliczna**<br>Wspomnienie | Postój | +1 ★. | 164 |
-| 164 | **Namiot cyrkowy**<br>Decyzja | Postój | **Rozstaw krzesła** → +3 tys. zł.<br>**Wejdź na scenę** → Rzut 1–3 → −5 tys. zł, 4–6 → +12 tys. zł. | 165 |
-| 165 | **Wynajem fotobudki**<br>Wydatek | Postój | −2 tys. zł. | 166 |
-| 166 | **Finał konkursu talentów**<br>Wspomnienie | Postój | +1 ★. | 167 |
-| 167 | **Zlecenie od organizatora**<br>Zarobek | Postój | +4 tys. zł. | 168 |
-| 168 | **Sprzedaż ostatnich biletów**<br>Ryzyko | Postój | Rzut 1–3 → −3 tys. zł, 4–6 → +8 tys. zł. | 169 |
-| 169 | **Powrót do pracy**<br>Wypłata | Wejście | Otrzymujesz aktualną pensję. | 170 |
-| 170 | **Porada doradcy**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 171 |
-| 171 | **Co zrobisz z nadwyżką?**<br>Rozdroże | Wejście | **Inwestycje** → 15 pól • Rzut 1–3 → −9 tys. zł, 4–6 → +24 tys. zł.<br>**Oszczędności** → 14 pól • +9 tys. zł. | 172 / 186 |
+| 151 | **Sąsiad przy straganie**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 152 |
+| 152 | **Wymiana przepisów**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 153 |
+| 153 | **Targ staroci**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 154 |
+| 154 | **Najlepszy miód na targu**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 155 |
+| 155 | **Wyprzedaż książek**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 156 |
+| 156 | **Wyprzedana lemoniada**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 157 |
+| 157 | **Wspólne gotowanie**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 158 |
+| 158 | **Zapomniany kufer**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 169 |
+| 159 | **Bilet wstępu**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 160 |
+| 160 | **Diabelski młyn**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 161 |
+| 161 | **Turniej rzutów do celu**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 162 |
+| 162 | **Stoisko z watą cukrową**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 163 |
+| 163 | **Parada uliczna**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 164 |
+| 164 | **Pokaz iluzjonisty**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 165 |
+| 165 | **Zdjęcie w fotobudce**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 166 |
+| 166 | **Finał konkursu talentów**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 167 |
+| 167 | **Pomoc przy scenie**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 168 |
+| 168 | **Tańce do rana**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 169 |
+| 169 | **Poniedziałkowa wypłata**<br>Wypłata | Wejście | Dostajesz monetę, nawet gdy tylko przechodzisz przez to pole. | 170 |
+| 170 | **Spacer z bliskimi**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 171 |
+| 171 | **Czas na własne marzenie**<br>Rozdroże | Wejście | **Pasja** +1 puchar<br>**Dom** +1 serce | Pasja 172<br>Dom 186 |
 
-## 172–203 · Finanse
+## 172–203 · Pasja i dom
 
-| Nr | Miejsce i rodzaj pola | Kiedy | Działanie | Dalej |
+| Nr | Miejsce i symbol | Kiedy | Działanie | Dalej |
 |---:|---|---|---|---|
-| 172 | **Prowizja maklerska**<br>Wydatek | Postój | −4 tys. zł. | 173 |
-| 173 | **Debiut giełdowy**<br>Ryzyko | Postój | Rzut 1–3 → −10 tys. zł, 4–6 → +16 tys. zł. | 174 |
-| 174 | **Dywidenda**<br>Zarobek | Postój | +6 tys. zł. | 175 |
-| 175 | **Spadek kursu**<br>Wydatek | Postój | −7 tys. zł. | 176 |
-| 176 | **Start własnej marki**<br>Ryzyko | Postój | Rzut 1–3 → −8 tys. zł, 4–6 → +14 tys. zł. | 177 |
-| 177 | **Oferta odkupu**<br>Decyzja | Postój | **Sprzedaj pakiet** → +4 tys. zł.<br>**Poczekaj na wzrost** → Rzut 1–3 → −8 tys. zł, 4–6 → +17 tys. zł. | 178 |
-| 178 | **Nowy najemca**<br>Zarobek | Postój | +7 tys. zł. | 179 |
-| 179 | **Naprawa dachu**<br>Wydatek | Postój | −7 tys. zł. | 180 |
-| 180 | **Sprzedaż gruntu**<br>Ryzyko | Postój | Rzut 1–3 → −8 tys. zł, 4–6 → +15 tys. zł. | 181 |
-| 181 | **Opłaty notarialne**<br>Wydatek | Postój | −5 tys. zł. | 182 |
-| 182 | **Wynik przetargu**<br>Ryzyko | Postój | Rzut 1–3 → −11 tys. zł, 4–6 → +18 tys. zł. | 183 |
-| 183 | **Udział w zyskach**<br>Zarobek | Postój | +7 tys. zł. | 184 |
-| 184 | **Strata na walutach**<br>Wydatek | Postój | −6 tys. zł. | 185 |
-| 185 | **Rozliczenie inwestycji**<br>Ryzyko | Postój | Rzut 1–3 → −7 tys. zł, 4–6 → +12 tys. zł. | 199 |
-| 186 | **Odsetki z lokaty**<br>Zarobek | Postój | +3 tys. zł. | 187 |
-| 187 | **Opłata roczna**<br>Wydatek | Postój | −2 tys. zł. | 188 |
-| 188 | **Fundusz awaryjny**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 189 |
-| 189 | **Premia za regularność**<br>Zarobek | Postój | +3 tys. zł. | 190 |
-| 190 | **Ubezpieczenie mieszkania**<br>Wydatek | Postój | −3 tys. zł. | 191 |
-| 191 | **Termin wykupu**<br>Decyzja | Postój | **Wypłać odsetki** → +3 tys. zł.<br>**Wybierz wyjazd** → +1 ★, rzut 1–3 → −5 tys. zł, 4–6 → +2 tys. zł. | 192 |
-| 192 | **Zwrot prowizji**<br>Zarobek | Postój | +2 tys. zł. | 193 |
-| 193 | **Wymiana zamka**<br>Wydatek | Postój | −2 tys. zł. | 194 |
-| 194 | **Kupon obligacji**<br>Zarobek | Postój | +4 tys. zł. | 195 |
-| 195 | **Opłata za kartę**<br>Wydatek | Postój | −2 tys. zł. | 196 |
-| 196 | **Oszczędności na energii**<br>Zarobek | Postój | +2 tys. zł. | 197 |
-| 197 | **Serwis pralki**<br>Wydatek | Postój | −3 tys. zł. | 198 |
-| 198 | **Odsetki na koncie**<br>Zarobek | Postój | +3 tys. zł. | 199 |
-| 199 | **Wypłata przed urlopem**<br>Wypłata | Wejście | Otrzymujesz aktualną pensję. | 200 |
-| 200 | **Bilety do portu**<br>Wydatek | Postój | −3 tys. zł. | 201 |
-| 201 | **Oprowadzanie wycieczki**<br>Zarobek | Postój | +4 tys. zł. | 202 |
-| 202 | **Pakiet ratunkowy**<br>Ochrona | Postój | Otrzymujesz osłonę (maks. 1). | 203 |
-| 203 | **Którędy do portu?**<br>Rozdroże | Wejście | **Regaty** → 17 pól • −4 tys. zł, +1 ★.<br>**Prom** → 5 pól • +5 tys. zł. | 204 / 220 |
+| 172 | **Pierwsza lekcja gry**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 173 |
+| 173 | **Debiut na scenie**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 174 |
+| 174 | **Koncert na ulicy**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 175 |
+| 175 | **Pęknięta struna**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 176 |
+| 176 | **Zakładasz zespół**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 177 |
+| 177 | **Kaseta demo**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 178 |
+| 178 | **Pierwsza trasa w busie**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 179 |
+| 179 | **Sprzedaż płyt**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 180 |
+| 180 | **Piosenka w radiu**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 181 |
+| 181 | **Zepsuty wzmacniacz**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 182 |
+| 182 | **Wygrany przegląd**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 183 |
+| 183 | **Fani pod sceną**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 184 |
+| 184 | **Festiwal nad morzem**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 185 |
+| 185 | **Owacje na stojąco**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 199 |
+| 186 | **Klucze do wspólnego domu**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 187 |
+| 187 | **Sprzedaż mebli**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 188 |
+| 188 | **Poszukiwanie skarbu w ogrodzie**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 189 |
+| 189 | **Pierwsza własna altana**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 190 |
+| 190 | **Własnoręcznie położony dach**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 191 |
+| 191 | **Sąsiedzki grill**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 192 |
+| 192 | **Sprzedaż jabłek**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 193 |
+| 193 | **Odnowiony pokój**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 194 |
+| 194 | **Adopcja kota**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 195 |
+| 195 | **Sekret starej piwnicy**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 196 |
+| 196 | **Kiermasz roślin**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 197 |
+| 197 | **Noc w ogrodzie**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 198 |
+| 198 | **Święta przy wspólnym stole**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 199 |
+| 199 | **Wypłata przed urlopem**<br>Wypłata | Wejście | Dostajesz monetę, nawet gdy tylko przechodzisz przez to pole. | 200 |
+| 200 | **Pierwszy widok na morze**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 201 |
+| 201 | **Oprowadzanie wycieczki**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 202 |
+| 202 | **Spotkanie w marinie**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 203 |
+| 203 | **Ostatnia przeprawa**<br>Rozdroże | Wejście | **Regaty** +1 puchar<br>**Prom** +3 serca | Regaty 204<br>Prom 220 |
 
 ## 204–228 · Wybrzeże
 
-| Nr | Miejsce i rodzaj pola | Kiedy | Działanie | Dalej |
+| Nr | Miejsce i symbol | Kiedy | Działanie | Dalej |
 |---:|---|---|---|---|
-| 204 | **Wpisowe za jacht**<br>Wydatek | Postój | −5 tys. zł. | 205 |
-| 205 | **Wiatr w żagle**<br>Ryzyko | Postój | Rzut 1–3 → −6 tys. zł, 4–6 → +12 tys. zł. | 206 |
-| 206 | **Nagroda od sponsora**<br>Zarobek | Postój | +6 tys. zł. | 207 |
-| 207 | **Uszkodzony maszt**<br>Wydatek | Postój | −7 tys. zł. | 208 |
-| 208 | **Spotkanie z delfinami**<br>Wspomnienie | Postój | +1 ★. | 209 |
-| 209 | **Zmiana pogody**<br>Ryzyko | Postój | Rzut 1–3 → −8 tys. zł, 4–6 → +14 tys. zł. | 210 |
-| 210 | **Naprawa steru**<br>Wydatek | Postój | −5 tys. zł. | 211 |
-| 211 | **Wygrany etap**<br>Wspomnienie | Postój | +1 ★. | 212 |
-| 212 | **Postój w marinie**<br>Wydatek | Postój | −4 tys. zł. | 213 |
-| 213 | **Premia za prowadzenie**<br>Zarobek | Postój | +6 tys. zł. | 214 |
-| 214 | **Ostatnia boja**<br>Decyzja | Postój | **Zabezpiecz pozycję** → +4 tys. zł.<br>**Zaryzykuj finisz** → Rzut 1–3 → −8 tys. zł, 4–6 → +18 tys. zł. | 215 |
-| 215 | **Zerwana lina**<br>Wydatek | Postój | −4 tys. zł. | 216 |
-| 216 | **Rekord zatoki**<br>Ryzyko | Postój | Rzut 1–3 → −7 tys. zł, 4–6 → +13 tys. zł. | 217 |
-| 217 | **Wywiad dla radia**<br>Zarobek | Postój | +4 tys. zł. | 218 |
-| 218 | **Medal na mecie**<br>Wspomnienie | Postój | +1 ★. | 219 |
-| 219 | **Transport łodzi**<br>Wydatek | Postój | −4 tys. zł. | 224 |
-| 220 | **Dopłata za rower**<br>Wydatek | Postój | −2 tys. zł. | 221 |
-| 221 | **Widok z pokładu**<br>Wspomnienie | Postój | +1 ★. | 222 |
-| 222 | **Kajuta z widokiem**<br>Wydatek | Postój | −2 tys. zł. | 223 |
-| 223 | **Pomoc załodze**<br>Zarobek | Postój | +3 tys. zł. | 224 |
-| 224 | **Ostatnia pensja**<br>Wypłata | Wejście | Otrzymujesz aktualną pensję. | 225 |
-| 225 | **Pamiątka znad morza**<br>Wspomnienie | Postój | +1 ★. | 226 |
-| 226 | **Ostatni dzień sezonu**<br>Decyzja | Postój | **Odbierz honorarium** → +4 tys. zł.<br>**Zagraj koncert plenerowy** → Rzut 1–3 → −7 tys. zł, 4–6 → +16 tys. zł. | 227 |
-| 227 | **Ostatni rachunek za hotel**<br>Wydatek | Postój | −3 tys. zł. | 228 |
-| 228 | **Dom przy latarni**<br>Meta | Wejście | Kończysz ruch. Każda gwiazdka jest warta 5 tys. zł. Po dotarciu wszystkich do mety wygrywa najwyższa suma salda i wartości gwiazdek. Remis oznacza wspólne zwycięstwo. | Koniec |
+| 204 | **Wpisowe na regaty**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 205 |
+| 205 | **Wiatr w żagle**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 206 |
+| 206 | **Wsparcie sponsora**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 207 |
+| 207 | **Uszkodzony maszt**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 208 |
+| 208 | **Spotkanie z delfinami**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 209 |
+| 209 | **Tajemnicza wyspa**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 210 |
+| 210 | **Wymiana steru**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 211 |
+| 211 | **Wygrany etap**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 212 |
+| 212 | **Pomoc w marinie**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 213 |
+| 213 | **Premia od załogi**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 214 |
+| 214 | **Ostatnia boja**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 215 |
+| 215 | **Zerwana lina**<br>Pech | Postój | Oddajesz jedną monetę. Jeśli nie masz monet, nic nie tracisz. | 216 |
+| 216 | **Rekord zatoki**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 217 |
+| 217 | **Wywiad dla radia**<br>Moneta | Postój | Dostajesz monetę. Za trzy wybierasz naklejkę. | 218 |
+| 218 | **Medal na mecie**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 219 |
+| 219 | **Toast z załogą**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 224 |
+| 220 | **Nowi znajomi na pokładzie**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 221 |
+| 221 | **Zachód słońca z promu**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 222 |
+| 222 | **Kapitan na jeden dzień**<br>Sukces | Postój | Dodaj puchar do albumu. +1 pkt za sukces. | 223 |
+| 223 | **Wiadomość od kapitana**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 224 |
+| 224 | **Ostatnia wypłata**<br>Wypłata | Wejście | Dostajesz monetę, nawet gdy tylko przechodzisz przez to pole. | 225 |
+| 225 | **Wejście na latarnię**<br>Przygoda | Postój | Dodaj góry do albumu. +1 pkt za przygodę. | 226 |
+| 226 | **Powitanie na brzegu**<br>Bliscy | Postój | Dodaj serce do albumu. +1 pkt za bliskich. | 227 |
+| 227 | **Ostatnia pocztówka**<br>Niespodzianka | Postój | Odkryj losową naklejkę. Każda daje 1 pkt i może domknąć komplet. | 228 |
+| 228 | **Album pełen wspomnień**<br>Meta | Wejście | Koniec podróży! Wygrywa gracz z największą liczbą punktów. Przy remisie decydują pozostałe monety. Jeśli też jest ich tyle samo, wygrywacie razem. | Koniec |

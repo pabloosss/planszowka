@@ -1,70 +1,59 @@
-# Planszówka 2D
+# Album życia
 
-**1–4 graczy na jednym urządzeniu** · jedna kostka · 228 pól · 7 rozwidleń
+**1–4 graczy na jednym urządzeniu** · jedna kostka · 7 wyborów drogi · 228 pól
 
-[Mapa](Trasa.svg) · [Działanie wszystkich pól od 1 do 228](POLA.md)
+Zbierz w albumie **serce, puchar i góry**. Każda naklejka jest warta **1 punkt**, a za każdy zestaw trzech różnych dostajesz **2 punkty premii**. Komplet to razem **5 punktów**. Gra sama liczy wynik. Powtórki zostają w albumie i mogą trafić do kolejnego kompletu.
 
-![Mapa z trasą od rodzinnego miasta do latarni morskiej](Trasa.svg)
+**Za 3 monety wybierasz naklejkę.** Masz już serce i puchar? Wybierz góry, a Twój wynik wzrośnie z 2 do 5 punktów.
 
-## Jak zacząć
+**[Pobierz grę offline](https://github.com/pabloosss/planszowka/raw/refs/heads/main/Album_zycia.html)** · [Mapa](Trasa.svg) · [Opisy wszystkich 228 pól](POLA.md)
 
-Otwórz `project.godot` w Godot 4.8 i naciśnij **F5**. W podglądzie możesz kliknąć dowolne pole, przeczytać opis i przejść do następnego. Przybliż mapę kółkiem myszy lub dwoma palcami. Przeciągnij, żeby ją przesunąć. Dwuklik, podwójne stuknięcie lub **R** przywraca pełny widok.
+![Od rodzinnego miasteczka przez góry i miasto aż do latarni](Trasa.svg)
 
-Wybierz liczbę graczy, żeby rozpocząć partię. W trybie solo sprawdzisz wynik jednej postaci. Pozostali gracze w trybie wieloosobowym kolejno korzystają z tego samego urządzenia.
+## Jedna tura
 
-## Cel i przebieg tury
+1. Rzuć kostką. Pionek rusza się o tyle pól, ile wypadło oczek.
+2. Na rozwidleniu wybierz drogę. Dostajesz od razu pokazaną nagrodę i jedziesz dalej o pozostałe oczka. Jeśli ruch skończył się na rozwidleniu, gra zapamięta kierunek.
+3. Na zwykłym polu zadziała tylko symbol, na którym staniesz. Zielona wypłata działa też przy przejściu.
+4. Gdy uzbierasz trzy monety, od razu wybierasz dowolną naklejkę. Reszta monet i oczek zostaje.
 
-Startujesz z **20 tys. zł**, bez pensji, osłony i gwiazdek. Wygra osoba z największą sumą gotówki i wartości wspomnień. Każda gwiazdka jest warta **5 tys. zł** na mecie.
-
-1. Rzuć sześcienną kostką. Licz każde odwiedzone pole, zaczynając od pola za pionkiem. Numery służą do identyfikacji, więc po wyborze drogi mogą przeskoczyć o kilkanaście pozycji.
-2. Przy wejściu na granatowe rozdroże podejmij decyzję. Otrzymujesz efekt wybranej drogi i wykorzystujesz pozostałe oczka. Jeśli skończyły się dokładnie na rozdrożu, następny rzut rozpocznie się w zapamiętanym kierunku.
-3. Na każdym zielonym polu z banknotem dostajesz aktualną pensję, także gdy przechodzisz przez nie w trakcie ruchu. Każda trasa prowadzi przez wszystkie siedem wypłat.
-4. Pozostałe zwykłe pola działają tylko na końcu ruchu. Gra rozlicza efekty automatyczne. Gdy pojawią się dwie propozycje, wybierz jedną.
-5. Przy latarni kończysz grę, nawet jeśli zostały Ci oczka. Pozostali grają do końca. Liczy się wynik po zakończeniu wszystkich tur. Równe najwyższe wyniki oznaczają wspólną wygraną.
-
-**Przykład.** Z pola 15 wyrzucasz 5. Mijasz 16 i wchodzisz na 17. Wybierasz pracę, dostajesz 10 tys. zł i zwiększasz pensję o 3 tys. zł. Trzy pozostałe oczka prowadzą przez 31 i 32 na 33. Dopiero tu rozstrzygasz napiwki dodatkowym rzutem.
+Zaczynasz z jedną monetą. Na polu 17 możesz wybrać **studia** i zdobyć puchar, wybrać **pracę** i dostać dwie monety albo postawić na **fach** i zdobyć góry. Jeśli masz jeszcze pierwszą monetę, praca pozwoli Ci od razu wybrać dowolną naklejkę.
 
 ## Co oznaczają symbole
 
-| Symbol | Działanie |
+| Pole | Co się dzieje |
 |---|---|
-| Trójkąt | Start z 20 tys. zł. |
-| Rozwidlenie | Wybierz drogę i zastosuj jej efekt. |
-| Banknot | Otrzymaj pensję jeden raz przy wejściu. |
-| Moneta | Dodaj wskazaną kwotę do salda. |
-| Minus | Zapłać podaną kwotę albo skorzystaj z osłony. |
-| Kostka | Gra rzuca dodatkowo. Wynik 1–3 daje pierwszą kwotę, 4–6 drugą. Ten rzut nie przesuwa pionka. |
-| Dwie karty | Wybierz jedną ofertę. Wszystkie skutki opisane w tej ofercie sumują się. |
-| Gwiazda | Zachowaj wspomnienie warte 5 tys. zł przy podliczaniu wyniku. |
-| Tarcza | Automatycznie pokrywa następną stratę z pola bez opcji, również z losowania. Limit to jedna osłona. Wydatki wynikające z własnej decyzji pokrywasz sam. |
-| Dwie strzałki w górę | Podnieś pensję o 1 tys. zł na wszystkie pozostałe wypłaty. |
-| Szachownica | Zakończ ruch i zaczekaj na podliczenie wyników. |
+| Serce · Bliscy | Dodaj do albumu serce. |
+| Puchar · Sukces | Dodaj do albumu puchar. |
+| Góry · Przygoda | Dodaj do albumu góry. |
+| Znak zapytania | Odkryj jedną losową naklejkę. |
+| Złota moneta | Dostajesz jedną monetę. |
+| Czerwony minus | Tracisz jedną monetę. Z pustym portfelem nic nie tracisz. |
+| Zielony banknot | Dostajesz jedną monetę także przy przejściu. Każda trasa ma siedem wypłat. |
+| Rozwidlenie | Wybierz drogę i odbierz jej nagrodę. |
+| Szachownica | Kończysz przy latarni. Możesz dojechać z nadmiarem oczek. |
 
-Saldo może spaść poniżej zera. Gracz pozostaje w grze, a przyszłe wpływy spłacają niedobór. Kwoty na planszy są umowne. Nie ma osobnej wyceny majątku. Zakup lokalu na polu 116 daje dodatkowy dochód przy każdej kolejnej wypłacie.
+Kiedy wszyscy dojadą do mety, wygrywa gracz z największą liczbą punktów. Remis rozstrzygają pozostałe monety. Przy identycznym wyniku i liczbie monet wygrywacie razem. Na pamiątkę zostają tytuł i siedem wybranych dróg. Tytuł nie daje punktów.
 
-## Siedem decyzji po drodze
+## Uruchomienie
 
-| Pole | Dylemat |
-|---:|---|
-| 17 | Studia kosztują 12 tys. zł i dają 6 tys. zł pensji. Praca daje 10 tys. zł od razu i 3 tys. zł pensji. Fach daje 1 tys. zł, 4 tys. zł pensji i osłonę. |
-| 56 | Grań to 18 kroków z szansą na wspomnienia. Dolina daje osłonę i prowadzi do wypłaty w 8 krokach. |
-| 86 | Kariera gwarantuje podwyżkę. Firma daje wyższą stawkę i ryzyko straty przy starcie. |
-| 118 | Rodzina daje dwie gwiazdki. Podróże dają jedną i osłonę. |
-| 150 | Targ przynosi gotówkę od ręki. Na festynie można zebrać kilka gwiazdek. |
-| 171 | Inwestycje mają duży rozrzut wyników. Oszczędności dają 9 tys. zł od razu i mniej wahań. |
-| 203 | Prom prowadzi do ostatniej wypłaty w 5 krokach. Regaty trwają 17 kroków i dają więcej okazji do zmiany wyniku. |
+Aby zagrać bez instalacji, pobierz `Album_zycia.html` i otwórz plik w przeglądarce. Możesz od razu rzucić kostką. Dotknij **Solo**, żeby ustawić liczbę graczy. Pytajnik otwiera zasady. Przeładowanie strony rozpoczyna nową partię.
 
-## Jak sprawdzić zmiany
+Aby uruchomić projekt, otwórz `project.godot` w Godot 4.8 i naciśnij **F5**. W podglądzie kliknij pole, żeby zobaczyć jego numer i działanie. Wybierz liczbę graczy i rozpocznij partię. Przeciągaj mapę i powiększaj ją dwoma palcami lub kółkiem myszy. Dwuklik, podwójne stuknięcie lub **R** przywraca pełny widok.
 
-Z katalogu projektu uruchom następujące polecenia. Do symulacji potrzebujesz Pythona 3.10+ z NumPy.
+Prototyp pionków 3D jest w osobnej scenie `Pionki.tscn`. Plik `pola.json` zawiera opisy, efekty i połączenia. Numer pola `nr` liczy się od 1, a indeks `dalej[].pole` od 0. Przy eksporcie projektu uwzględnij `*.json` w filtrze eksportowanych plików.
+
+## Testy
+
+W katalogu projektu uruchom poniższe polecenia. Do symulacji potrzebujesz Pythona 3.10 lub nowszego i NumPy. Test offline wymaga Node.js i porównuje dane zawarte w HTML z mapą i polami używanymi w silniku. Po zmianie planszy, pól lub ikon uruchom `python narzedzia/aktualizuj_html.py`, aby odświeżyć kopię w HTML.
 
 ```sh
 godot --headless --import
 godot --headless -s testy/trasy.gd
 godot --headless -s testy/zasady.gd
-python testy/balans.py 4000
+node testy/album.cjs
+python testy/balans.py 2500
+python testy/balans.py 2500 --random
 ```
 
-Plik `pola.json` zawiera położenia, opisy, warianty i efekty. Numer na mapie to `nr`, a `dalej[].pole` to indeks tablicy liczony od zera. Scena czyta dane bezpośrednio z pliku. Przy eksporcie projektu uwzględnij `*.json` w filtrze eksportowanych plików. Prototyp pionków 3D pozostał w `Pionki.tscn`.
-
-Symulacja porównuje 192 warianty drogi po 4000 przejść. Wybory na zwykłych polach są losowe. Przy tej metodzie trasa zajmuje 120–150 kroków i średnio około 39 rzutów na gracza. Zdecydowanie większa zmienność na inwestycjach może pomóc odrobić stratę lub kosztować prowadzenie. Symulacja nie przewiduje optymalnej strategii ani czasu partii przy stole.
+Symulacja przechodzi każdą ze 192 tras 2500 razy. Domyślnie gracz wymienia monety na naklejkę, której ma najmniej. Opcja `--random` losuje zakup. W próbie z uzupełnianiem braków średni wynik wyniósł 56,6 punktu w około 39 rzutach, a przy losowych zakupach 54,4 punktu. To porównanie dwóch sposobów gry przy z góry ustalonych trasach. Nie mierzy czasu przy stole ani optymalnej strategii.

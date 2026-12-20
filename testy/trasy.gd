@@ -2,6 +2,16 @@ extends SceneTree
 
 const Game = preload("res://partia.gd")
 
+func _check_reward(effect: Dictionary) -> void:
+	assert(effect.size() == 1)
+	var key: String = effect.keys()[0]
+	if key == "moneta":
+		assert(int(effect[key]) in [-1, 1, 2])
+	elif key == "los":
+		assert(effect[key] == true)
+	else:
+		assert(key in Game.STICKERS and int(effect[key]) in [1, 2, 3])
+
 # Na każdym rozdrożu wybieramy kolejną cyfrę liczby zapisanej w bazie
 # mieszanej (najpierw 3 możliwości, potem sześć razy po 2).
 func _initialize():
@@ -20,29 +30,39 @@ func _initialize():
 			assert(field.opcje.size() == field.dalej.size())
 			for j in field.dalej.size():
 				assert(field.opcje[j].etykieta == field.dalej[j]["wybór"])
+				_check_reward(field.opcje[j].efekt)
 			paths *= field.opcje.size()
 		else:
 			assert(field.dalej.size() == (0 if field.tryb == "meta" else 1))
+			assert(field.opcje.is_empty())
+			if field.tryb in ["mijanie", "postoj"]:
+				_check_reward(field.efekt)
+			else:
+				assert(field.tryb in ["start", "meta"] and field.efekt.is_empty())
 	assert(paths == 192)
 	for steps in [1, 3, 6]:
 		for mask in paths:
 			var g := Game.new(nodes, 1)
 			var m: int = mask
 			var visits := 0
+			var roads := PackedStringArray()
 			var rolls := 0
 			var choices := 0
 			var paydays := 0
 			while not g.finished:
-				assert(visits <= nodes.size() * 2)
+				assert(visits <= nodes.size() * 3)
+				assert(0 <= g.players[0].moneta and g.players[0].moneta < Game.PRICE)
 				coverage[g.last_field] = true
 				var field: Dictionary = nodes[g.last_field]
 				if g.pending:
-					if field.tryb == "stop":
+					if g.exchange:
+						g.choose(mask % Game.STICKERS.size())
+					else:
+						assert(field.tryb == "stop")
 						choices += 1
+						roads.append(field.opcje[m % field.opcje.size()].etykieta)
 						g.choose(m % field.opcje.size())
 						m = floori(float(m) / field.opcje.size())
-					else:
-						g.choose(mask % field.opcje.size())
 				else:
 					if field.tryb == "mijanie":
 						paydays += 1
@@ -50,6 +70,7 @@ func _initialize():
 					rolls += 1
 				visits += 1
 			coverage[g.last_field] = true
+			assert(g.players[0].journey == roads)
 			assert(g.last_field == nodes.size() - 1 and m == 0 and choices == 7)
 			if steps == 1:
 				assert(paydays == 7)

@@ -1,50 +1,106 @@
 extends RefCounted
 
-# Symulator trasy. Kwoty w tysiącach złotych, pozycje to indeksy w pola.json.
-const START := 20
-const STAR := 5
+# Kolejność naklejek jest wspólna dla wyboru za monety i panelu albumu.
+const STICKERS := ["serce", "puchar", "gory"]
+const NAMES := {"serce": "Bliscy", "puchar": "Sukces", "gory": "Przygoda"}
+const PRICE := 3
+const BONUS := 2
 
 var board: Array
 var players: Array[Dictionary] = []
 var active := 0
 var remaining := 0
 var pending := false
+var exchange := false
 var finished := false
 var last_field := 0
+var last_roll := 0
+var last_player := 0
+var completed_set := false
 var log_entries := PackedStringArray()
 
 func _init(fields: Array, count: int) -> void:
 	board = fields
 	for i in count:
-		players.append({"at": 0, "route": 0, "cash": START, "salary": 0, "stars": 0,
-			"shield": false, "done": false})
+		players.append({"at": 0, "route": 0, "moneta": 1, "serce": 0, "puchar": 0,
+			"gory": 0, "done": false, "journey": PackedStringArray()})
+
+func sets(player: Dictionary) -> int:
+	return mini(player.serce, mini(player.puchar, player.gory))
 
 func score(player: Dictionary) -> int:
-	return player.cash + STAR * player.stars
+	return player.serce + player.puchar + player.gory + BONUS * sets(player)
+
+# Podgląd zysku nie zmienia albumu ani nie losuje nagrody.
+func gain(player: Dictionary, effect: Dictionary) -> int:
+	if effect.get("los", false):
+		return 1
+	var after := player.duplicate()
+	for key in STICKERS:
+		after[key] += int(effect.get(key, 0))
+	return score(after) - score(player)
+
+# Pamiątka z trasy, bez wpływu na wynik i rozstrzyganie remisów.
+func souvenir(player: Dictionary) -> String:
+	if player.serce > maxi(player.puchar, player.gory):
+		return "Dusza towarzystwa"
+	if player.puchar > maxi(player.serce, player.gory):
+		return "Mistrz wyzwań"
+	if player.gory > maxi(player.serce, player.puchar):
+		return "Łowca przygód"
+	return "Człowiek renesansu"
+
+func winners() -> Array[int]:
+	var result: Array[int] = []
+	var best := -1
+	var coins := -1
+	for i in players.size():
+		var points := score(players[i])
+		var money := int(players[i].moneta)
+		if points > best or (points == best and money > coins):
+			best = points
+			coins = money
+			result.clear()
+		if points == best and money == coins:
+			result.append(i)
+	return result
 
 func roll(steps: int) -> void:
 	if pending or finished or steps < 1 or steps > 6:
 		return
+	last_player = active
+	last_roll = steps
+	completed_set = false
 	remaining = steps
-	log_entries = PackedStringArray(["Gracz %d wyrzuca %d." % [active + 1, steps]])
+	log_entries.clear()
 	_advance()
 
 func choose(index: int) -> void:
-	if not pending:
+	if not pending or index < 0:
 		return
 	var field: Dictionary = board[last_field]
-	if index < 0 or index >= field.opcje.size():
-		return
-	pending = false
-	var option: Dictionary = field.opcje[index]
-	log_entries.append(option.etykieta)
-	_apply(option.efekt, false)
-	if field.tryb == "stop":
-		# Przy dokładnym trafieniu ta decyzja obowiązuje po następnym rzucie.
+	if exchange:
+		if index >= STICKERS.size():
+			return
+		exchange = false
+		pending = false
+		_collect(STICKERS[index], 1)
+	else:
+		if index >= field.opcje.size():
+			return
+		pending = false
+		var option: Dictionary = field.opcje[index]
+		# Kierunek zostaje zapisany także przy rzucie kończącym się na rozdrożu.
 		players[active].route = index
+		players[active].journey.append(option.etykieta)
+		log_entries.append(option.etykieta)
+		_apply(option.efekt)
 	_advance()
 
 func _advance() -> void:
+	# Zamiana monet może przerwać ruch na rozdrożu lub przy wypłacie.
+	if pending:
+		return
 	var player := players[active]
 	while remaining > 0:
 		last_field = int(board[player.at].dalej[player.route].pole)
@@ -59,41 +115,45 @@ func _advance() -> void:
 			player.done = true
 			remaining = 0
 			break
-		if not field.opcje.is_empty():
+		if field.tryb == "stop":
 			pending = true
 			return
-		_apply(field.efekt, true)
+		_apply(field.efekt)
+		if pending:
+			return
 	for i in players.size():
 		active = (active + 1) % players.size()
 		if not players[active].done:
 			return
 	finished = true
 
-func _covered(amount: int, auto_shield: bool) -> int:
-	if amount < 0 and auto_shield and players[active].shield:
-		players[active].shield = false
-		log_entries.append("osłona pokrywa stratę")
-		return 0
-	return amount
-
-func _apply(effect: Dictionary, auto_shield: bool) -> void:
+func _collect(key: String, amount: int) -> void:
 	var player := players[active]
-	var amount := _covered(int(effect.get("kasa", 0)), auto_shield)
-	if effect.has("los"):
-		var dice := randi_range(1, 6)
-		log_entries.append("(los %d)" % dice)
-		amount += _covered(int(effect.los[0 if dice <= 3 else 1]), auto_shield)
-	if effect.get("wyplata", false):
-		amount += player.salary
-	if amount != 0:
-		player.cash += amount
-		log_entries.append("%+d tys." % amount)
-	if effect.has("pensja"):
-		player.salary += int(effect.pensja)
-		log_entries.append("pensja %+d tys." % int(effect.pensja))
-	if effect.has("gwiazdki"):
-		player.stars += int(effect.gwiazdki)
-		log_entries.append("gwiazdki %+d" % int(effect.gwiazdki))
-	if effect.get("oslona", false):
-		log_entries.append("osłona aktywna" if player.shield else "nowa osłona")
-		player.shield = true
+	var before := sets(player)
+	var old_score := score(player)
+	player[key] += amount
+	var count := sets(player) - before
+	completed_set = completed_set or count > 0
+	log_entries.append("%s ×%d (+%d pkt)" % [NAMES[key], amount, score(player) - old_score])
+
+func _apply(effect: Dictionary) -> void:
+	if effect.get("los", false):
+		_collect(STICKERS.pick_random(), 1)
+		return
+	for key in STICKERS:
+		if effect.has(key):
+			_collect(key, int(effect[key]))
+			return
+	if effect.has("moneta"):
+		var player := players[active]
+		var amount := maxi(-player.moneta, int(effect.moneta))
+		player.moneta += amount
+		if amount == 0:
+			log_entries.append("Brak monet, nic nie tracisz")
+		else:
+			log_entries.append("%+d %s" % [amount, "moneta" if absi(amount) == 1 else "monety"])
+		if player.moneta >= PRICE:
+			player.moneta -= PRICE
+			exchange = true
+			pending = true
+			log_entries.append("3 monety za naklejkę")

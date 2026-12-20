@@ -1,82 +1,66 @@
-"""Estimate outcomes by route for the board. python testy/balans.py [games_per_path]"""
+"""Each of 192 paths gets the same number of players. python testy/balans.py 2500"""
 from pathlib import Path
-import numpy as np
 from collections import defaultdict
-import json, sys
+import sys
+import json
+import numpy as np
 
-def enumerate_routes(nodes, idx=0, label=(), seq=()):
-    node=nodes[idx]
-    if node['tryb']=='meta':
-        yield label, seq
-    elif node['tryb']=='stop':
-        for opt, item in zip(node['opcje'], node['dalej'], strict=True):
-            assert opt['etykieta']==item['wybór']
-            yield from enumerate_routes(nodes,item['pole'],label+(opt['etykieta'],),seq+((idx,opt['efekt']),))
+def routes(data, i=0, names=(), path=()):
+    field = data[i]
+    if field['tryb'] == 'meta':
+        yield names, path
+    elif field['tryb'] == 'stop':
+        for opt, link in zip(field['opcje'], field['dalej'], strict=True):
+            assert opt['etykieta'] == link['wybór']
+            yield from routes(data,link['pole'],names+(opt['etykieta'],),path+[(True,opt['efekt'])])
     else:
-        assert len(node['dalej'])==1
-        yield from enumerate_routes(nodes,node['dalej'][0]['pole'],label,seq+((idx,None),))
+        yield from routes(data,field['dalej'][0]['pole'],names,path+[(field['tryb']=='mijanie',field['efekt'])])
 
-def simulate(nodes, path, n, rng):
-    cash=np.full(n,20,np.int32)
-    salary=np.zeros(n,np.int16)
-    stars=np.zeros(n,np.int16)
-    shield=np.zeros(n,bool)
-    neg=np.zeros(n,bool)
-    turns=np.zeros(n,np.int16)
-    pending=np.zeros(n,np.int8)
-    dice=rng.integers(1,7,(len(path),n),dtype=np.int8)
-    def apply(effect,mask, protect=False):
-        if 'wyplata' in effect:
-            cash[mask]+=salary[mask]
-        if 'kasa' in effect or 'los' in effect:
-            diff=effect.get('kasa',0)
-            if 'los' in effect: diff=diff+rng.choice(effect['los'],size=n)
-            if protect:
-                hit=mask & (diff<0) & shield
-                diff=np.where(hit,0,diff)
-                shield[hit]=False
-            cash[:]+=diff*mask
-            neg[:]|=(cash<0)
-        if 'pensja' in effect: salary[mask]+=effect['pensja']
-        if 'gwiazdki' in effect: stars[mask]+=effect['gwiazdki']
-        if 'oslona' in effect: shield[mask]=True
-    for j,(idx,choice) in enumerate(path):
-        node=nodes[idx]
-        mask=pending==0
-        if choice is not None: apply(choice,np.ones(n,bool))
-        elif node['tryb']=='mijanie': apply(node['efekt'],np.ones(n,bool))
-        elif node['tryb']=='postoj':
-            if node['opcje']:
-                selected=rng.integers(0,len(node['opcje']),size=n,dtype=np.int8)
-                for k,op in enumerate(node['opcje']):apply(op['efekt'],mask & (selected==k))
-            else: apply(node['efekt'],mask,True)
-        turns+=mask
-        pending[:]=np.where(mask,dice[j],pending)-1
-    return np.column_stack((cash+stars*5,turns,neg))
+def sim(path,n,rng,smart):
+    badges=np.zeros((3,n),dtype=np.int16)
+    cash=np.ones(n,dtype=np.int16)
+    turns=np.zeros(n,dtype=np.int16)
+    left=np.zeros(n,dtype=np.int16)
+    purchases=np.zeros(n,dtype=np.int16)
+    track=rng.integers(1,7,(len(path),n),dtype=np.int16)
+    for k,(passed,action) in enumerate(path):
+        landed=left==0
+        mask=True if passed else landed
+        if 'moneta' in action:
+            cash=np.maximum(0,cash+action['moneta']*mask)
+            take=np.flatnonzero(cash>=3)
+            if take.size:
+                cash[take]-=3
+                purchases[take]+=1
+                if smart:
+                    which=np.argmin(badges[:,take]+rng.random((3,len(take))),axis=0)
+                else:
+                    which=rng.integers(3,size=len(take))
+                badges[which,take]+=1
+        elif 'los' in action:
+            ids=np.flatnonzero(landed)
+            badges[rng.integers(3,size=ids.size),ids]+=1
+        else:
+            for j,name in enumerate(('serce','puchar','gory')):
+                if name in action: badges[j]+=action[name]*mask
+        turns+=landed
+        left=np.where(landed,track[k],left)-1
+    sets=badges.min(axis=0)
+    return np.column_stack((badges.sum(axis=0)+sets*2, turns, sets, purchases,cash))
+
 if __name__=='__main__':
     data=json.loads((Path(__file__).resolve().parents[1]/'pola.json').read_text())
-    routes=list(enumerate_routes(data))
+    paths=list(routes(data,path=[]))
     n=int(sys.argv[1]) if len(sys.argv)>1 else 2500
-    print(len(routes),'routes,',len(routes)*n,'games;',min(len(p) for _,p in routes),max(len(p) for _,p in routes),'steps')
-    rng=np.random.default_rng(515)
+    rng=np.random.default_rng(42)
     groups=defaultdict(list)
-    avg=[]
-    for labels,path in routes:
-        games=simulate(data,path,n,rng)
-        avg.append((round(games[:,0].mean(),2),labels))
+    means=[]
+    for labels,path in paths:
+        games=sim(path,n,rng,'--random' not in sys.argv)
+        means.append((round(games[:,0].mean(),2),labels))
         for label in ('TOTAL',)+labels:groups[label].append(games)
-    # Empirical win share against 1 or 3 opponents sampled from all routes.
-    # Split ties evenly as a statistical measure (the board itself permits a draw).
-    totals=np.concatenate(groups['TOTAL'])[:,0]
-    keys,counts=np.unique(totals,return_counts=True)
-    lo=(np.cumsum(counts)-counts)/len(totals)
-    hi=np.cumsum(counts)/len(totals)
-    shares=[(hi**k-lo**k)/(k*(hi-lo)) for k in (2,4)]
-    print('Route | mean | std | p10 | p90 | turns | negative cash % | win share 2P% | 4P%')
-    for label,results in groups.items():
-        scores,turns,neg=np.concatenate(results).T
-        ids=np.searchsorted(keys,scores)
-        wins=[prob[ids].mean()*100 for prob in shares]
-        print(label,*(round(v,2) for v in (scores.mean(),scores.std(),*np.percentile(scores,[10,90]),turns.mean(),neg.mean()*100,*wins)))
-        if label=='TOTAL':print('turns p10 p50 p90',np.percentile(turns,[10,50,90]))
-    print('lowest',min(avg),'highest',max(avg))
+    print(len(paths)*n,'partii. Średnie wyniki, odchylenie, rzuty, komplety, zakupy, reszta')
+    for label,game in groups.items():
+        score,turns,sets,purchases,cash=np.concatenate(game).T
+        print(label,*(round(a,2) for a in (score.mean(),score.std(),turns.mean(),sets.mean(),purchases.mean(),cash.mean())))
+    print(min(means),max(means))
