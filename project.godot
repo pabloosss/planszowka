@@ -1,6 +1,6 @@
 config_version=5
 [application]
-config/name="Planszówka – pionki"
-run/main_scene="res://Pionki.tscn"
+config/name="Planszówka"
+run/main_scene="res://Plansza.tscn"
 [rendering]
 renderer/rendering_method="gl_compatibility"
