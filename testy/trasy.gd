@@ -1,0 +1,61 @@
+extends SceneTree
+
+const Game = preload("res://partia.gd")
+
+# Na każdym rozdrożu wybieramy kolejną cyfrę liczby zapisanej w bazie
+# mieszanej (najpierw 3 możliwości, potem sześć razy po 2).
+func _initialize():
+	var nodes: Array = JSON.parse_string(FileAccess.get_file_as_string("res://pola.json"))
+	var coverage := {}
+	var rounds := 0
+	var shortest := nodes.size()
+	var longest := 0
+	var paths := 1
+	for i in nodes.size():
+		var field: Dictionary = nodes[i]
+		assert(field.nr == i + 1 and not field.opis.is_empty())
+		for edge in field.dalej:
+			assert(i < edge.pole and edge.pole < nodes.size())
+		if field.tryb == "stop":
+			assert(field.opcje.size() == field.dalej.size())
+			for j in field.dalej.size():
+				assert(field.opcje[j].etykieta == field.dalej[j]["wybór"])
+			paths *= field.opcje.size()
+		else:
+			assert(field.dalej.size() == (0 if field.tryb == "meta" else 1))
+	assert(paths == 192)
+	for steps in [1, 3, 6]:
+		for mask in paths:
+			var g := Game.new(nodes, 1)
+			var m: int = mask
+			var visits := 0
+			var rolls := 0
+			var choices := 0
+			var paydays := 0
+			while not g.finished:
+				assert(visits <= nodes.size() * 2)
+				coverage[g.last_field] = true
+				var field: Dictionary = nodes[g.last_field]
+				if g.pending:
+					if field.tryb == "stop":
+						choices += 1
+						g.choose(m % field.opcje.size())
+						m = floori(float(m) / field.opcje.size())
+					else:
+						g.choose(mask % field.opcje.size())
+				else:
+					if field.tryb == "mijanie":
+						paydays += 1
+					g.roll(steps)
+					rolls += 1
+				visits += 1
+			coverage[g.last_field] = true
+			assert(g.last_field == nodes.size() - 1 and m == 0 and choices == 7)
+			if steps == 1:
+				assert(paydays == 7)
+				shortest = mini(shortest, rolls)
+				longest = maxi(longest, rolls)
+			rounds += 1
+	assert(nodes.size() == coverage.size() and shortest == 120 and longest == 150)
+	print("OK. Przejścia: ", rounds, ", pokrycie: ", coverage.size(), "/", nodes.size())
+	quit()

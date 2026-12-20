@@ -9,11 +9,34 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-clip_contents = true
 color = Color(0.055, 0.125, 0.16, 1)
 script = ExtResource("2")
 
-[node name="Mapa" type="TextureRect" parent="."]
+[node name="Kadr" type="Control" parent="."]
+clip_contents = true
+
+[node name="Mapa" type="TextureRect" parent="Kadr"]
 mouse_filter = 2
 texture = ExtResource("1")
 expand_mode = 1
+
+[node name="Panel" type="ColorRect" parent="."]
+color = Color(0.082, 0.192, 0.243, 1)
+
+[node name="Przewijanie" type="ScrollContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -12.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Opis" type="VBoxContainer" parent="Panel/Przewijanie"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
